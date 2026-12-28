@@ -215,6 +215,50 @@ blockquote{margin:26px 0;font-size:1.08rem;line-height:1.62;position:relative}
 .quote:nth-child(2){transform:rotate(.6deg)}
 .quote-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
 
+/* JOURNAL + ARTIFACTS */
+.journal,.artifacts{padding:clamp(56px,8vw,92px) clamp(28px,6vw,76px);background:rgba(255,253,248,.66)}
+.artifacts{background:rgba(23,66,57,.07)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:42px}
+.section-head h2{margin:14px 0 0;font-family:"Space Grotesk",sans-serif;font-size:clamp(2.6rem,6.5vw,5.2rem);line-height:.92;text-transform:uppercase;letter-spacing:-.04em}
+.section-head>p{max-width:340px;margin:0;color:var(--muted);line-height:1.55;text-align:right}
+.section-head .eyebrow{margin:0;text-align:left}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post-card{position:relative;background:#fffdf8;border-radius:16px;overflow:hidden;box-shadow:0 16px 38px rgba(45,38,25,.14);display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.post-card:hover{transform:translateY(-6px) rotate(-.5deg)}
+.post-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.post-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.meta{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:#777}
+.post-body h3{margin:12px 0;font-family:"Space Grotesk",sans-serif;font-size:1.55rem;line-height:1.08}
+.post-body p{margin:0 0 22px;line-height:1.6;color:#444}
+.read-btn{margin-top:auto;align-self:flex-start;border:2px solid var(--ink);background:transparent;border-radius:999px;padding:11px 18px;font:inherit;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.read-btn:hover,.read-btn:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.empty{border:2px dashed rgba(23,66,57,.4);border-radius:16px;padding:34px;text-align:center;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:-18px 0 30px}
+.chip{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:9px 16px;font:inherit;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.artifact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.artifact{position:relative;background:#fff;padding:10px 10px 18px;box-shadow:0 16px 38px rgba(45,38,25,.16);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.artifact:nth-child(odd){transform:rotate(-.8deg)}.artifact:nth-child(even){transform:rotate(.8deg)}
+.artifact:hover{transform:rotate(0) translateY(-6px)}
+.artifact img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.artifact .tape{width:130px;height:38px;top:-16px;left:50%;transform:translateX(-50%) rotate(-3deg)}
+.artifact h3{margin:16px 6px 6px;font-family:"Space Grotesk",sans-serif;font-size:1.35rem}
+.artifact p{margin:0 6px 14px;line-height:1.55;color:#555}
+.artifact .type{margin:0 6px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+.artifact a{margin:0 6px;color:var(--ink);font-weight:700}
+dialog.reader{border:0;border-radius:22px;padding:0;max-width:min(820px,92vw);max-height:88vh;background:#fffdf8;color:var(--ink);box-shadow:0 30px 90px rgba(0,0,0,.35)}
+dialog.reader::backdrop{background:rgba(10,35,30,.62);backdrop-filter:blur(4px)}
+.reader-inner{padding:clamp(28px,5vw,54px);overflow:auto;max-height:88vh}
+.reader img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:28px}
+.reader h3{font-family:"Space Grotesk",sans-serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1;margin:14px 0 22px}
+.reader .body{font-size:1.12rem;line-height:1.75}
+.reader .body h4{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;margin:1.4em 0 .5em}
+.reader-close{position:sticky;top:0;float:right;width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:#fffdf8;font-size:1.2rem;cursor:pointer;z-index:2}
+@media(max-width:820px){
+  .section-head{flex-direction:column;align-items:start}.section-head>p{text-align:left}
+  .post-grid,.artifact-grid{grid-template-columns:1fr}
+}
+
 /* CONTACT */
 .contact{padding:clamp(70px,9vw,110px) clamp(28px,7vw,92px) clamp(76px,9vw,116px);background:rgba(255,253,248,.72)}
 .contact .top-tape{width:min(430px,62%);height:92px;top:-46px;left:50%;transform:translateX(-50%) rotate(-.6deg)}
@@ -300,15 +344,15 @@ input:focus,textarea:focus{border-bottom:3px solid var(--green);background:rgba(
   </nav>
 
   <section class="links" aria-label="Quiana's links">
-    <a class="link-row reveal" href="#about">
+    <a class="link-row reveal" href="#journal">
       <span class="thumb"><img src="assets/blog.jpg" alt="A calm desk with a computer and plants"></span>
       <span class="link-copy"><small>Link:</small><h2>Blog</h2><p>talking about life and stuff.</p><span class="arrow" aria-hidden="true">↗</span></span>
     </a>
-    <a class="link-row reveal" href="#collage">
+    <a class="link-row reveal" href="#artifacts">
       <span class="thumb"><img src="assets/oaks.jpg" alt="A warmly styled dining room at home"></span>
       <span class="link-copy"><small>Link:</small><h2>The Oaks</h2><p>styling our home ♡</p><span class="arrow" aria-hidden="true">↗</span></span>
     </a>
-    <a class="link-row reveal" href="#contact">
+    <a class="link-row reveal" href="#artifacts">
       <span class="thumb"><img src="assets/bibles.jpg" alt="Hand painted Bibles with floral artwork"></span>
       <span class="link-copy"><small>Link:</small><h2>DefinedByHisLove</h2><p>bibles &amp; signs i paint on etsy.</p><span class="arrow" aria-hidden="true">↗</span></span>
     </a>
@@ -365,6 +409,30 @@ input:focus,textarea:focus{border-bottom:3px solid var(--green);background:rgba(
       <button class="thumb-btn" type="button" data-slide="5" aria-label="Show photo 6: Creative + called" aria-current="false"><img src="assets/portrait.jpg" alt=""></button>
     </div>
   </section>
+
+  <section class="journal" id="journal" aria-labelledby="journal-title">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Journal:</p><h2 id="journal-title">Notes from Q</h2></div>
+      <p>New writing lands here first. No schedule, no pressure. Just when there is something to say.</p>
+    </div>
+    <div class="post-grid" id="post-grid" aria-live="polite"></div>
+  </section>
+
+  <section class="artifacts" id="artifacts" aria-labelledby="artifacts-title">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Artifacts:</p><h2 id="artifacts-title">Made things</h2></div>
+      <p>Painted Bibles, home projects, signs, and whatever else her hands get into.</p>
+    </div>
+    <div class="filters" id="artifact-filters" aria-label="Filter artifacts"></div>
+    <div class="artifact-grid" id="artifact-grid" aria-live="polite"></div>
+  </section>
+
+  <dialog class="reader" id="reader" aria-labelledby="reader-title">
+    <div class="reader-inner">
+      <button class="reader-close" id="reader-close" type="button" aria-label="Close post">×</button>
+      <div id="reader-content"></div>
+    </div>
+  </dialog>
 
   <section class="quotes" id="quotes" aria-labelledby="quotes-title">
     <span class="clip" aria-hidden="true"></span>
@@ -568,6 +636,95 @@ const quoteToggle = document.getElementById('quote-toggle');
 quoteToggle.dataset.label = 'quote carousel';
 if (reduced) { quoteToggle.textContent = '▶'; quoteToggle.setAttribute('aria-label', 'Play quote carousel'); }
 quoteToggle.onclick = () => quotes.toggle(quoteToggle);
+
+
+/* Journal + artifacts, fed by data/posts.json and data/artifacts.json.
+   Q publishes from admin.html, which commits those files to GitHub. */
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = value => {
+  const url = String(value ?? '').trim();
+  return /^(https?:\/\/|mailto:|assets\/|#)/i.test(url) ? esc(url) : '';
+};
+const fmtDate = value => {
+  const d = new Date(value + 'T12:00:00');
+  return isNaN(d) ? esc(value) : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};
+function mdLite(text) {
+  return String(text ?? '').split(/\n{2,}/).map(block => {
+    let html = esc(block.trim())
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\n/g, '<br>');
+    if (html.startsWith('## ')) return '<h4>' + html.slice(3) + '</h4>';
+    return '<p>' + html + '</p>';
+  }).join('');
+}
+async function loadJson(path, fallback) {
+  try {
+    const res = await fetch(path + '?v=' + Date.now());
+    if (!res.ok) throw new Error(res.status);
+    return await res.json();
+  } catch { return fallback; }
+}
+let allPosts = [];
+const reader = document.getElementById('reader');
+function openPost(id) {
+  const post = allPosts.find(p => p.id === id);
+  if (!post) return;
+  document.getElementById('reader-content').innerHTML =
+    (post.cover ? '<img src="' + safeUrl(post.cover) + '" alt="">' : '') +
+    '<p class="meta">' + fmtDate(post.date) + (post.tags?.length ? ' · ' + esc(post.tags.join(' · ')) : '') + '</p>' +
+    '<h3 id="reader-title">' + esc(post.title) + '</h3>' +
+    '<div class="body">' + mdLite(post.body || post.excerpt) + '</div>';
+  history.replaceState(null, '', '#post/' + post.id);
+  if (!reader.open) reader.showModal();
+}
+document.getElementById('reader-close').onclick = () => reader.close();
+reader.addEventListener('close', () => history.replaceState(null, '', '#journal'));
+reader.addEventListener('click', e => { if (e.target === reader) reader.close(); });
+
+loadJson('data/posts.json', { posts: [] }).then(data => {
+  allPosts = (data.posts || []).filter(p => p.published !== false)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const grid = document.getElementById('post-grid');
+  grid.innerHTML = allPosts.length ? allPosts.map(post =>
+    '<article class="post-card">' +
+    (post.cover ? '<img src="' + safeUrl(post.cover) + '" alt="">' : '') +
+    '<div class="post-body"><p class="meta">' + fmtDate(post.date) +
+    (post.tags?.length ? ' · ' + esc(post.tags.join(' · ')) : '') + '</p>' +
+    '<h3>' + esc(post.title) + '</h3><p>' + esc(post.excerpt || '') + '</p>' +
+    '<button class="read-btn" type="button" data-post="' + esc(post.id) + '">Read post</button></div></article>'
+  ).join('') : '<div class="empty">First post coming soon.</div>';
+  grid.querySelectorAll('[data-post]').forEach(btn => btn.onclick = () => openPost(btn.dataset.post));
+  const match = location.hash.match(/^#post\/(.+)$/);
+  if (match) openPost(decodeURIComponent(match[1]));
+});
+
+loadJson('data/artifacts.json', { artifacts: [] }).then(data => {
+  const items = (data.artifacts || []).filter(a => a.published !== false)
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const types = ['All', ...new Set(items.map(a => a.type || 'Made'))];
+  const filters = document.getElementById('artifact-filters');
+  const grid = document.getElementById('artifact-grid');
+  const render = type => {
+    const shown = type === 'All' ? items : items.filter(a => (a.type || 'Made') === type);
+    grid.innerHTML = shown.length ? shown.map(a =>
+      '<article class="artifact"><span class="tape" aria-hidden="true"></span>' +
+      (a.image ? '<img src="' + safeUrl(a.image) + '" alt="">' : '') +
+      '<p class="type">' + esc(a.type || 'Made') + ' · ' + fmtDate(a.date) + '</p>' +
+      '<h3>' + esc(a.title) + '</h3><p>' + esc(a.note || '') + '</p>' +
+      (safeUrl(a.link) ? '<a href="' + safeUrl(a.link) + '" target="_blank" rel="noopener">Open artifact ↗</a>' : '') +
+      '</article>').join('') : '<div class="empty">Nothing here yet.</div>';
+  };
+  filters.innerHTML = types.map((t, i) =>
+    '<button class="chip" type="button" aria-pressed="' + (i === 0) + '">' + esc(t) + '</button>').join('');
+  filters.querySelectorAll('.chip').forEach(chip => chip.onclick = () => {
+    filters.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === chip));
+    render(chip.textContent);
+  });
+  render('All');
+});
 
 document.getElementById('contact-form').addEventListener('submit', event => {
   event.preventDefault();

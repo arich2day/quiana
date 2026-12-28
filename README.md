@@ -16,3 +16,21 @@ Open `index.html`, or serve this folder with any static server.
 ## Design notes
 
 Deep green cutting mat grid, dotted paper, washi tape, paperclips, registration marks, mono type, and the original copy and section order from the Framer version. Responsive down to phones, keyboard focus states, and reduced motion support. Motion matches the Framer recording: hero entrance with the photo card settling in, blur and rise scroll reveals, link photo parallax, an auto playing family slideshow with thumbnails, arrows, dots, swipe, and pause, and an auto sliding quote carousel with the same controls. Both carousels pause on hover, focus, and when the tab is hidden.
+
+
+## Posting, Q's Desk
+
+Open `admin.html` on the live site. One time setup: Quiana needs write
+access to this repo, then a fine grained GitHub token scoped to only this
+repo with Contents read and write. The token is stored only in her browser.
+
+From Q's Desk she can publish journal posts, add artifacts, upload photos
+or files, edit, and delete. Posts live in `data/posts.json`, artifacts in
+`data/artifacts.json`, uploads in `assets/uploads/`. The home page renders
+Journal and Artifacts from those files, so publishing needs no code changes.
+
+## Original directions
+
+`variants.html` holds four original template directions, Garden Ledger,
+Margin Notes, Sunday Table, and Hymnal Tabs, with a ranked recommendation.
+The posting system carries over to whichever skin she picks.

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Q's Desk · Post to the site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#174239;--paper:#f8f4ec;--ink:#171717;--muted:#6f6a61;--tape:#e8d9b8}
+*{box-sizing:border-box}
+body{margin:0;padding:26px 14px 60px;background:var(--green);color:var(--ink);font-family:"IBM Plex Mono",monospace;
+background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px}
+.sheet{max-width:980px;margin:auto;background:var(--paper);border-radius:26px;padding:clamp(26px,5vw,52px);box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
+.tape{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-1deg);width:min(380px,60%);height:52px;background:var(--tape);opacity:.9;clip-path:polygon(1% 4%,98% 0,100% 92%,97% 100%,2% 97%,0 12%)}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.6rem,7vw,4.8rem);line-height:.92;margin:12px 0;text-transform:uppercase;letter-spacing:-.04em}
+.lede{line-height:1.65;max-width:720px}
+.card{border:2px solid rgba(23,66,57,.25);border-radius:18px;padding:24px;margin:26px 0;background:#fffdf8}
+.card h2{font-family:"Space Grotesk",sans-serif;margin:0 0 14px;font-size:1.6rem;text-transform:uppercase}
+ol{line-height:1.7;padding-left:22px}
+a{color:var(--green);font-weight:700}
+label{display:block;font-weight:600;margin:18px 0 0}
+input,textarea,select{width:100%;margin-top:9px;border:2px solid rgba(23,66,57,.35);border-radius:12px;background:#fff;padding:13px 14px;font:inherit;color:var(--ink)}
+textarea{min-height:220px;line-height:1.65;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(23,66,57,.25);border-color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.check{display:flex;gap:10px;align-items:center;font-weight:600}
+.check input{width:auto;margin:0;transform:scale(1.3)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0}
+.tab{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:12px 20px;font:inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.panel{display:none}.panel.active{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);padding:14px 24px;font:inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.btn.secondary{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:wait}
+.status{white-space:pre-wrap;line-height:1.6;background:rgba(23,66,57,.08);border-radius:14px;padding:16px;margin-top:22px;min-height:56px}
+.preview{border-top:2px dashed #999;margin-top:26px;padding-top:22px;line-height:1.7}
+.preview img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.item{display:flex;justify-content:space-between;gap:16px;align-items:center;border-top:2px dotted #aaa;padding:16px 0}
+.item small{color:var(--muted)}
+.item .actions{margin:0}
+.small{font-size:.88rem;color:var(--muted);line-height:1.6}
+@media(max-width:700px){.row{grid-template-columns:1fr}.item{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<main class="sheet">
+  <span class="tape" aria-hidden="true"></span>
+  <p class="eyebrow">Q's Desk</p>
+  <h1>Post it<br>yourself.</h1>
+  <p class="lede">Write a journal post, add a made thing to Artifacts, upload a photo, edit, or delete. Publishing saves straight to GitHub and the live page updates in about a minute.</p>
+
+  <section class="card" aria-labelledby="setup-title">
+    <h2 id="setup-title">One time setup</h2>
+    <ol>
+      <li>Alvin adds your GitHub account as a collaborator on <strong>arich2day/quiana</strong>, or transfers the repo to you later.</li>
+      <li>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine grained GitHub token</a> for <strong>only</strong> the quiana repo, with <strong>Contents: read and write</strong>. Nothing else.</li>
+      <li>Paste it here once. It stays in this browser on this device. It is never saved to the website or the repo.</li>
+    </ol>
+    <label>GitHub token
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+    </label>
+    <div class="actions">
+      <button class="btn" id="save-token" type="button">Save and test</button>
+      <button class="btn secondary" id="forget-token" type="button">Forget token</button>
+      <a class="btn secondary" href="index.html" style="text-decoration:none">View site</a>
+    </div>
+    <p class="small">No token yet? You can still write and preview below, then download the data file. Publishing needs the token.</p>
+  </section>
+
+  <div class="tabs" role="tablist" aria-label="Publishing tools">
+    <button class="tab" role="tab" aria-selected="true" data-panel="post-panel" type="button">New post</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="artifact-panel" type="button">New artifact</button>
+    <button class="tab" role="tab" aria-selected="false" data-panel="manage-panel" type="button">Manage</button>
+  </div>
+
+  <section class="card panel active" id="post-panel" aria-labelledby="post-title">
+    <h2 id="post-title">Journal post</h2>
+    <input id="post-id" type="hidden">
+    <label>Title<input id="post-title-input" placeholder="Gonna give it another go"></label>
+    <div class="row">
+      <label>Date<input id="post-date" type="date"></label>
+      <label>Tags, comma separated<input id="post-tags" placeholder="faith, family, writing"></label>
+    </div>
+    <label>Short excerpt<textarea id="post-excerpt" style="min-height:90px" placeholder="One or two lines that make somebody want to read."></textarea></label>
+    <label>Cover photo upload<input id="post-cover-file" type="file" accept="image/*"></label>
+    <label>Or cover image path or URL<input id="post-cover" placeholder="assets/portrait.jpg"></label>
+    <label>Post body<textarea id="post-body" placeholder="Write like you talk. Blank line starts a new paragraph. **bold**, *italic*, ## heading, and [links](https://example.com) work."></textarea></label>
+    <label class="check"><input id="post-published" type="checkbox" checked> Published, show it on the site</label>
+    <div class="actions">
+      <button class="btn" id="publish-post" type="button">Publish post</button>
+      <button class="btn secondary" id="preview-post" type="button">Preview</button>
+      <button class="btn secondary" id="download-post" type="button">Download JSON</button>
+      <button class="btn secondary" id="clear-post" type="button">Clear</button>
+    </div>
+    <div class="preview" id="post-preview" hidden></div>
+  </section>
+
+  <section class="card panel" id="artifact-panel" aria-labelledby="artifact-title">
+    <h2 id="artifact-title">Artifact</h2>
+    <input id="artifact-id" type="hidden">
+    <label>Title<input id="artifact-title-input" placeholder="Painted Bible, spring collection"></label>
+    <div class="row">
+      <label>Type
+        <select id="artifact-type">
+          <option>Shop</option><option>Art</option><option>Home</option>
+          <option>Writing</option><option>Photo</option><option>Video</option><option>Other</option>
+        </select>
+      </label>
+      <label>Date<input id="artifact-date" type="date"></label>
+    </div>
+    <label>Note<textarea id="artifact-note" style="min-height:90px" placeholder="What is it, why did you make it, where can people get it?"></textarea></label>
+    <label>Photo upload<input id="artifact-image-file" type="file" accept="image/*"></label>
+    <label>Or image path or URL<input id="artifact-image" placeholder="assets/bibles.jpg"></label>
+    <label>Link, Etsy or anywhere<input id="artifact-link" placeholder="https://..."></label>
+    <label>Or upload a file people can open<input id="artifact-file" type="file"></label>
+    <label class="check"><input id="artifact-published" type="checkbox" checked> Published, show it on the site</label>
+    <div class="actions">
+      <button class="btn" id="publish-artifact" type="button">Publish artifact</button>
+      <button class="btn secondary" id="download-artifact" type="button">Download JSON</button>
+      <button class="btn secondary" id="clear-artifact" type="button">Clear</button>
+    </div>
+  </section>
+
+  <section class="card panel" id="manage-panel" aria-labelledby="manage-title">
+    <h2 id="manage-title">Manage</h2>
+    <p class="small">Edit loads the item back into its form. Delete removes it from the site. Both publish a new version to GitHub.</p>
+    <div class="actions"><button class="btn secondary" id="refresh-manage" type="button">Refresh list</button></div>
+    <h3>Posts</h3><div id="manage-posts"></div>
+    <h3>Artifacts</h3><div id="manage-artifacts"></div>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite">Ready.</p>
+</main>
+
+<script>
+const OWNER = 'arich2day', REPO = 'quiana', BRANCH = 'main';
+const $ = id => document.getElementById(id);
+const status = msg => { $('status').textContent = msg; };
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify = v => String(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70) || ('item-' + Date.now());
+const today = () => new Date().toISOString().slice(0,10);
+$('post-date').value = today(); $('artifact-date').value = today();
+$('token').value = localStorage.getItem('quiana-github-token') || '';
+
+document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => {
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === tab.dataset.panel));
+  if (tab.dataset.panel === 'manage-panel') refreshManage();
+});
+function showPanel(id) { document.querySelector('[data-panel="' + id + '"]').click(); }
+
+function token() { return $('token').value.trim(); }
+function headers() {
+  return { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token(),
+           'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' };
+}
+async function api(path, options = {}) {
+  const res = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + path,
+    { ...options, headers: headers() });
+  if (res.status === 404 && options.allowMissing) return null;
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.message || ('GitHub said ' + res.status));
+  return data;
+}
+const b64encode = text => btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+const b64decode = b64 => new TextDecoder().decode(
+  Uint8Array.from(atob(b64.replace(/\n/g,'')), c => c.charCodeAt(0)));
+async function getJsonFile(path) {
+  const file = await api('/contents/' + path + '?ref=' + BRANCH, { allowMissing: true });
+  if (!file) return { data: null, sha: null };
+  return { data: JSON.parse(b64decode(file.content)), sha: file.sha };
+}
+async function putFile(path, contentB64, message, sha) {
+  return api('/contents/' + path, { method: 'PUT', body: JSON.stringify({
+    message, content: contentB64, branch: BRANCH, ...(sha ? { sha } : {}) }) });
+}
+async function putJson(path, data, message) {
+  const current = await getJsonFile(path);
+  await putFile(path, b64encode(JSON.stringify(data, null, 2) + '\n'), message, current.sha);
+}
+function arrayBufferToB64(buffer) {
+  const bytes = new Uint8Array(buffer); let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000)
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary);
+}
+async function uploadImage(file, slug, kind) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', .86));
+  const path = 'assets/uploads/' + today() + '-' + slug + '-' + kind + '.jpg';
+  const existing = await api('/contents/' + path + '?ref=' + BRANCH, { allowMissing: true });
+  await putFile(path, arrayBufferToB64(await blob.arrayBuffer()),
+    'Upload ' + kind + ' for ' + slug, existing?.sha);
+  return path;
+}
+async function uploadAnyFile(file, slug) {
+  if (file.size > 20 * 1024 * 1024) throw new Error('That file is over 20 MB. Link to it instead.');
+  const safe = file.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-');
+  const path = 'assets/uploads/' + today() + '-' + slug + '-' + safe;
+  const existing = await api('/contents/' + path + '?ref=' + BRANCH, { allowMissing: true });
+  await putFile(path, arrayBufferToB64(await file.arrayBuffer()),
+    'Upload artifact file for ' + slug, existing?.sha);
+  return path;
+}
+function requireToken() {
+  if (!token()) throw new Error('Paste your GitHub token in the setup box first. Preview still works without it.');
+}
+
+$('save-token').onclick = async () => {
+  try {
+    requireToken();
+    localStorage.setItem('quiana-github-token', token());
+    const repo = await api('');
+    status('Connected to ' + repo.full_name + '. Permissions: ' +
+      Object.entries(repo.permissions || {}).filter(([,v]) => v).map(([k]) => k).join(', ') +
+      '.\nYou can publish now.');
+  } catch (e) { status('Could not connect. ' + e.message); }
+};
+$('forget-token').onclick = () => {
+  localStorage.removeItem('quiana-github-token'); $('token').value = '';
+  status('Token forgotten on this device.');
+};
+
+/* Draft autosave for the post form */
+const draftFields = ['post-title-input','post-excerpt','post-body','post-tags'];
+draftFields.forEach(id => {
+  $(id).value = localStorage.getItem('quiana-draft-' + id) || $(id).value;
+  $(id).addEventListener('input', () => localStorage.setItem('quiana-draft-' + id, $(id).value));
+});
+
+function mdLite(text) {
+  return String(text ?? '').split(/\n{2,}/).map(block => {
+    let html = esc(block.trim())
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\n/g, '<br>');
+    return html.startsWith('## ') ? '<h3>' + html.slice(3) + '</h3>' : '<p>' + html + '</p>';
+  }).join('');
+}
+$('preview-post').onclick = () => {
+  const box = $('post-preview'); box.hidden = false;
+  box.innerHTML = '<h2>' + esc($('post-title-input').value || 'Untitled') + '</h2>' +
+    mdLite($('post-body').value || $('post-excerpt').value);
+  box.scrollIntoView({ behavior: 'smooth' });
+};
+$('clear-post').onclick = () => {
+  ['post-id','post-title-input','post-tags','post-excerpt','post-cover','post-body']
+    .forEach(id => { $(id).value = ''; localStorage.removeItem('quiana-draft-' + id); });
+  $('post-cover-file').value = ''; $('post-date').value = today(); $('post-published').checked = true;
+  $('post-preview').hidden = true; status('Post form cleared.');
+};
+$('clear-artifact').onclick = () => {
+  ['artifact-id','artifact-title-input','artifact-note','artifact-image','artifact-link']
+    .forEach(id => $(id).value = '');
+  $('artifact-image-file').value = ''; $('artifact-file').value = '';
+  $('artifact-date').value = today(); $('artifact-published').checked = true;
+  status('Artifact form cleared.');
+};
+
+async function publish(kind) {
+  const btn = $(kind === 'post' ? 'publish-post' : 'publish-artifact');
+  btn.disabled = true;
+  try {
+    requireToken();
+    if (kind === 'post') {
+      const title = $('post-title-input').value.trim();
+      if (!title || !$('post-body').value.trim()) throw new Error('A post needs a title and a body.');
+      const id = $('post-id').value || slugify(title);
+      let cover = $('post-cover').value.trim();
+      if ($('post-cover-file').files[0]) {
+        status('Uploading cover photo...');
+        cover = await uploadImage($('post-cover-file').files[0], id, 'cover');
+      }
+      const { data } = await getJsonFile('data/posts.json');
+      const posts = (data?.posts || []).filter(p => p.id !== id);
+      posts.unshift({ id, title, date: $('post-date').value || today(),
+        tags: $('post-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+        excerpt: $('post-excerpt').value.trim(), cover,
+        body: $('post-body').value.trim(), published: $('post-published').checked });
+      posts.sort((a,b) => String(b.date).localeCompare(String(a.date)));
+      status('Publishing post...');
+      await putJson('data/posts.json', { posts }, 'Publish post: ' + title);
+      draftFields.forEach(f => localStorage.removeItem('quiana-draft-' + f));
+      status('Published. "' + title + '" will show in Journal within about a minute.\nLive: https://arich2day.github.io/quiana/#journal');
+    } else {
+      const title = $('artifact-title-input').value.trim();
+      if (!title) throw new Error('An artifact needs a title.');
+      const id = $('artifact-id').value || slugify(title);
+      let image = $('artifact-image').value.trim();
+      let link = $('artifact-link').value.trim();
+      if ($('artifact-image-file').files[0]) {
+        status('Uploading artifact photo...');
+        image = await uploadImage($('artifact-image-file').files[0], id, 'artifact');
+      }
+      if ($('artifact-file').files[0]) {
+        status('Uploading artifact file...');
+        link = await uploadAnyFile($('artifact-file').files[0], id);
+      }
+      const { data } = await getJsonFile('data/artifacts.json');
+      const artifacts = (data?.artifacts || []).filter(a => a.id !== id);
+      artifacts.unshift({ id, title, type: $('artifact-type').value,
+        date: $('artifact-date').value || today(), note: $('artifact-note').value.trim(),
+        image, link, published: $('artifact-published').checked });
+      artifacts.sort((a,b) => String(b.date).localeCompare(String(a.date)));
+      status('Publishing artifact...');
+      await putJson('data/artifacts.json', { artifacts }, 'Publish artifact: ' + title);
+      status('Published. "' + title + '" will show in Artifacts within about a minute.\nLive: https://arich2day.github.io/quiana/#artifacts');
+    }
+  } catch (e) { status('Not published. ' + e.message); }
+  btn.disabled = false;
+}
+function downloadJson(name, data) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+$('download-post').onclick = () => downloadJson('post.json', { posts: [{
+  id: $('post-id').value || slugify($('post-title-input').value), title: $('post-title-input').value,
+  date: $('post-date').value, tags: $('post-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+  excerpt: $('post-excerpt').value, cover: $('post-cover').value, body: $('post-body').value,
+  published: $('post-published').checked }] });
+$('download-artifact').onclick = () => downloadJson('artifact.json', { artifacts: [{
+  id: $('artifact-id').value || slugify($('artifact-title-input').value), title: $('artifact-title-input').value,
+  type: $('artifact-type').value, date: $('artifact-date').value, note: $('artifact-note').value,
+  image: $('artifact-image').value, link: $('artifact-link').value,
+  published: $('artifact-published').checked }] });
+$('publish-post').onclick = () => publish('post');
+$('publish-artifact').onclick = () => publish('artifact');
+
+async function loadLocal(path) {
+  const res = await fetch(path + '?v=' + Date.now());
+  return res.ok ? res.json() : {};
+}
+async function refreshManage() {
+  try {
+    const [postsData, artifactsData] = await Promise.all([
+      loadLocal('data/posts.json'), loadLocal('data/artifacts.json')]);
+    const render = (items, kind) => items.length ? items.map(item =>
+      '<div class="item"><div><strong>' + esc(item.title) + '</strong><br><small>' +
+      esc(item.date) + (item.published === false ? ' · draft' : ' · live') + '</small></div>' +
+      '<div class="actions"><button class="btn secondary" data-edit="' + kind + ':' + esc(item.id) + '" type="button">Edit</button>' +
+      '<button class="btn secondary" data-delete="' + kind + ':' + esc(item.id) + '" type="button">Delete</button></div></div>'
+    ).join('') : '<p class="small">Nothing yet.</p>';
+    $('manage-posts').innerHTML = render(postsData.posts || [], 'post');
+    $('manage-artifacts').innerHTML = render(artifactsData.artifacts || [], 'artifact');
+    window._manageData = { post: postsData.posts || [], artifact: artifactsData.artifacts || [] };
+    document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editItem(b.dataset.edit));
+    document.querySelectorAll('[data-delete]').forEach(b => b.onclick = () => deleteItem(b.dataset.delete));
+  } catch (e) { status('Could not load the list. ' + e.message); }
+}
+$('refresh-manage').onclick = refreshManage;
+
+function editItem(key) {
+  const [kind, id] = key.split(':');
+  const item = window._manageData[kind].find(x => x.id === id);
+  if (!item) return;
+  if (kind === 'post') {
+    $('post-id').value = item.id; $('post-title-input').value = item.title;
+    $('post-date').value = item.date; $('post-tags').value = (item.tags || []).join(', ');
+    $('post-excerpt').value = item.excerpt || ''; $('post-cover').value = item.cover || '';
+    $('post-body').value = item.body || ''; $('post-published').checked = item.published !== false;
+    showPanel('post-panel');
+  } else {
+    $('artifact-id').value = item.id; $('artifact-title-input').value = item.title;
+    $('artifact-type').value = item.type || 'Other'; $('artifact-date').value = item.date;
+    $('artifact-note').value = item.note || ''; $('artifact-image').value = item.image || '';
+    $('artifact-link').value = item.link || ''; $('artifact-published').checked = item.published !== false;
+    showPanel('artifact-panel');
+  }
+  status('Loaded "' + item.title + '". Change what you want, then publish again.');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+async function deleteItem(key) {
+  const [kind, id] = key.split(':');
+  const item = window._manageData[kind].find(x => x.id === id);
+  if (!confirm('Delete "' + item.title + '" from the site?')) return;
+  try {
+    requireToken();
+    const path = kind === 'post' ? 'data/posts.json' : 'data/artifacts.json';
+    const field = kind === 'post' ? 'posts' : 'artifacts';
+    const { data } = await getJsonFile(path);
+    const kept = (data?.[field] || []).filter(x => x.id !== id);
+    await putJson(path, { [field]: kept }, 'Delete ' + kind + ': ' + item.title);
+    status('Deleted "' + item.title + '". The live page updates within about a minute.');
+    refreshManage();
+  } catch (e) { status('Not deleted. ' + e.message); }
+}
+</script>
+</body>
+</html>
