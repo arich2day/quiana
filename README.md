@@ -1,2 +1,18 @@
-# quiana
-I'm Quiana. Creative + called. A scrapbook style personal page.
+# I'm Quiana
+
+A hand coded recreation of Quiana's Framer scrapbook site. One static page, no build step.
+
+## Run locally
+
+Open `index.html`, or serve this folder with any static server.
+
+## Before launch
+
+1. Replace the photos in `assets/` with the original full resolution files. The current crops were recovered from the screen recording Alvin shared, so they are intentionally faithful but lower resolution than the Framer originals.
+2. Point the social icons and the three link rows at Quiana's real Instagram, Pinterest, blog, The Oaks, and Etsy URLs. They are placeholders in this preview.
+3. Connect the contact form to an inbox or a form service. GitHub Pages is static, so the form currently confirms on screen without sending.
+4. Confirm Quiana wants the About copy public exactly as written before sharing the live link widely.
+
+## Design notes
+
+Deep green cutting mat grid, dotted paper, washi tape, paperclips, registration marks, mono type, and the original copy and section order from the Framer version. Responsive down to phones, keyboard focus states, reduced motion support, and scroll reveal motion that stays out of the way.
