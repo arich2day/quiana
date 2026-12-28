@@ -4,398 +4,748 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Q's Desk · Post to the site</title>
+<title>Q's Desk · Your site, your words</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--green:#174239;--paper:#f8f4ec;--ink:#171717;--muted:#6f6a61;--tape:#e8d9b8}
+:root{
+  --green:#24351f;--sage:#53663f;--cream:#f7f3df;--paper:#fffdf7;--ink:#26221c;
+  --muted:#756f61;--gold:#f2c94c;--clay:#b26a45;--line:rgba(38,34,28,.18);
+  --shadow:0 22px 55px rgba(36,53,31,.16);--radius:22px;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:26px 14px 60px;background:var(--green);color:var(--ink);font-family:"IBM Plex Mono",monospace;
-background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px}
-.sheet{max-width:980px;margin:auto;background:var(--paper);border-radius:26px;padding:clamp(26px,5vw,52px);box-shadow:0 30px 80px rgba(0,0,0,.35);position:relative}
-.tape{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-1deg);width:min(380px,60%);height:52px;background:var(--tape);opacity:.9;clip-path:polygon(1% 4%,98% 0,100% 92%,97% 100%,2% 97%,0 12%)}
-.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
-h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(2.6rem,7vw,4.8rem);line-height:.92;margin:12px 0;text-transform:uppercase;letter-spacing:-.04em}
-.lede{line-height:1.65;max-width:720px}
-.card{border:2px solid rgba(23,66,57,.25);border-radius:18px;padding:24px;margin:26px 0;background:#fffdf8}
-.card h2{font-family:"Space Grotesk",sans-serif;margin:0 0 14px;font-size:1.6rem;text-transform:uppercase}
-ol{line-height:1.7;padding-left:22px}
-a{color:var(--green);font-weight:700}
-label{display:block;font-weight:600;margin:18px 0 0}
-input,textarea,select{width:100%;margin-top:9px;border:2px solid rgba(23,66,57,.35);border-radius:12px;background:#fff;padding:13px 14px;font:inherit;color:var(--ink)}
-textarea{min-height:220px;line-height:1.65;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:3px solid rgba(23,66,57,.25);border-color:var(--green)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.check{display:flex;gap:10px;align-items:center;font-weight:600}
-.check input{width:auto;margin:0;transform:scale(1.3)}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0}
-.tab{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:12px 20px;font:inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.tab[aria-selected="true"]{background:var(--ink);color:var(--paper)}
-.panel{display:none}.panel.active{display:block}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);padding:14px 24px;font:inherit;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
-.btn.secondary{background:transparent;color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:wait}
-.status{white-space:pre-wrap;line-height:1.6;background:rgba(23,66,57,.08);border-radius:14px;padding:16px;margin-top:22px;min-height:56px}
-.preview{border-top:2px dashed #999;margin-top:26px;padding-top:22px;line-height:1.7}
-.preview img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
-.item{display:flex;justify-content:space-between;gap:16px;align-items:center;border-top:2px dotted #aaa;padding:16px 0}
-.item small{color:var(--muted)}
-.item .actions{margin:0}
-.small{font-size:.88rem;color:var(--muted);line-height:1.6}
-@media(max-width:700px){.row{grid-template-columns:1fr}.item{flex-direction:column;align-items:flex-start}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#e9ecd9;color:var(--ink);font-family:"IBM Plex Mono",monospace;line-height:1.6}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(36,53,31,.96);color:var(--cream);backdrop-filter:blur(10px)}
+.topbar-inner{max-width:1240px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none}
+.brand{font-family:Fraunces,Georgia,serif;font-size:1.45rem;font-weight:700;white-space:nowrap;margin-right:8px}
+.nav-btn{border:1.5px solid rgba(247,243,223,.65);background:transparent;color:var(--cream);border-radius:999px;padding:9px 16px;white-space:nowrap}
+.nav-btn[aria-current="page"]{background:var(--cream);color:var(--green);font-weight:700}
+.pill{margin-left:auto;white-space:nowrap;border-radius:999px;padding:8px 14px;background:rgba(247,243,223,.14);font-size:.85rem}
+.pill.ready{background:#dce8c9;color:var(--green);font-weight:700}
+.wrap{max-width:1240px;margin:auto;padding:clamp(24px,4vw,48px) 20px 90px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.82rem;font-weight:700;margin:0;color:var(--sage)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:.98;margin:0}
+h1{font-size:clamp(2.8rem,7vw,5.6rem);letter-spacing:-.03em;margin:14px 0}
+h2{font-size:clamp(2rem,4.5vw,3.4rem)}
+.lede{font-size:1.12rem;max-width:760px;color:#4c5545}
+.view{display:none}.view.active{display:block;animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:36px 0}
+.big-card{text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:30px;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+.big-card:hover{transform:translateY(-6px);border-color:var(--sage)}
+.big-card .icon{font-size:2.4rem;display:block;margin-bottom:18px}
+.big-card h3{font-size:1.9rem;margin-bottom:10px}
+.big-card p{color:var(--muted);margin:0}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);box-shadow:var(--shadow);margin:26px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+.step{background:var(--cream);border:2px dashed rgba(83,102,63,.5);border-radius:18px;padding:20px}
+.step b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sage);color:white;margin-bottom:14px}
+.step.done{border-style:solid;background:#eef3df}
+label{display:block;font-weight:700;margin:22px 0 0}
+.help{color:var(--muted);font-weight:400;font-size:.92rem}
+input[type=text],input[type=password],input[type=date],input[type=url],textarea,select{
+  width:100%;margin-top:9px;border:2px solid var(--line);border-radius:14px;background:white;
+  padding:14px 16px;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:3px solid rgba(83,102,63,.25);border-color:var(--sage)}
+.btn{border:2px solid var(--green);border-radius:999px;background:var(--green);color:var(--cream);
+  padding:14px 26px;font-weight:700;letter-spacing:.04em;transition:transform .25s,opacity .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:var(--green)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:wait;transform:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+a{color:var(--sage);font-weight:700}
+.editor{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:26px;align-items:start}
+.title-input{font-family:Fraunces,Georgia,serif!important;font-size:clamp(2rem,5vw,3.6rem)!important;line-height:1.05;
+  border:0!important;border-bottom:3px solid var(--line)!important;border-radius:0!important;padding:14px 2px!important;background:transparent!important}
+.title-input:focus{outline:none;border-bottom-color:var(--sage)!important}
+.toolbar{position:sticky;top:74px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;background:var(--cream);
+  border:2px solid var(--line);border-radius:16px;padding:10px;margin-top:24px}
+.tool{border:1.5px solid var(--line);background:white;border-radius:10px;padding:9px 13px;font-weight:700}
+.tool:hover{border-color:var(--sage)}
+.body-input{min-height:420px;font-family:Georgia,serif;font-size:1.18rem;line-height:1.75}
+.dropzone{margin-top:10px;border:2.5px dashed rgba(83,102,63,.55);border-radius:18px;background:#f3f6e8;
+  padding:26px;text-align:center;transition:background .25s,border-color .25s}
+.dropzone.drag{background:#e3edcb;border-color:var(--sage)}
+.dropzone img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px}
+.dropzone input{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.chip{border:2px solid var(--green);background:transparent;color:var(--green);border-radius:999px;padding:9px 16px}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--cream);font-weight:700}
+.templates{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.template{border:2px dashed rgba(83,102,63,.55);background:var(--cream);border-radius:16px;padding:14px 18px;text-align:left}
+.template:hover{border-style:solid}
+.preview{position:sticky;top:92px}
+.preview-card{background:white;border:2px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+.preview-card img.cover{width:100%;aspect-ratio:16/10;object-fit:cover}
+.preview-body{padding:26px}
+.preview-body h3{font-size:2rem;margin:10px 0}
+.preview-body .body{font-family:Georgia,serif;line-height:1.75;max-height:420px;overflow:auto}
+.preview-body .body img{width:100%;border-radius:14px;margin:16px 0}
+.meta{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.publish-bar{position:sticky;bottom:16px;z-index:20;background:rgba(255,253,247,.96);border:2px solid var(--line);
+  border-radius:22px;box-shadow:var(--shadow);padding:12px;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;margin-top:26px}
+.publish-bar .btn{padding:12px 20px;white-space:nowrap}
+.publish-bar .spacer{flex:1}
+.saved{color:var(--sage);font-size:.9rem}
+.manage-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+.item{background:white;border:2px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#e9ecd9}
+.item-body{padding:20px;display:flex;flex-direction:column;flex:1}
+.item h3{font-size:1.45rem;margin:8px 0}
+.badge{display:inline-block;border-radius:999px;padding:4px 11px;font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.badge.live{background:#dce8c9;color:var(--green)}.badge.draft{background:#f3e2d3;color:#7a4a2b}
+.item .actions{margin-top:auto;padding-top:18px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);z-index:100;background:var(--green);color:var(--cream);
+  border-radius:18px;padding:17px 24px;box-shadow:var(--shadow);max-width:min(620px,92vw);transition:transform .4s cubic-bezier(.2,.8,.2,1);text-align:center}
+.toast.show{transform:translate(-50%,0)}
+dialog{border:0;border-radius:26px;padding:0;max-width:min(620px,92vw);background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(36,53,31,.55);backdrop-filter:blur(4px)}
+.dialog-inner{padding:36px;text-align:center}
+.dialog-inner .big{font-size:3.4rem}
+.skin-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0}
+.skin-links a{border:2px solid var(--green);border-radius:999px;padding:10px 17px;text-decoration:none}
+.small{color:var(--muted);font-size:.92rem;line-height:1.65}
+@media(max-width:900px){
+  .cards,.steps,.manage-grid{grid-template-columns:1fr}
+  .editor{grid-template-columns:1fr}
+  .preview{position:static}
+  .toolbar{top:68px}
+  .pill{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main class="sheet">
-  <span class="tape" aria-hidden="true"></span>
-  <p class="eyebrow">Q's Desk</p>
-  <h1>Post it<br>yourself.</h1>
-  <p class="lede">Write a journal post, add a made thing to Artifacts, upload a photo, edit, or delete. Publishing saves straight to GitHub and the live page updates in about a minute.</p>
-
-  <section class="card" aria-labelledby="setup-title">
-    <h2 id="setup-title">One time setup</h2>
-    <ol>
-      <li>Alvin adds your GitHub account as a collaborator on <strong>arich2day/quiana</strong>, or transfers the repo to you later.</li>
-      <li>Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine grained GitHub token</a> for <strong>only</strong> the quiana repo, with <strong>Contents: read and write</strong>. Nothing else.</li>
-      <li>Paste it here once. It stays in this browser on this device. It is never saved to the website or the repo.</li>
-    </ol>
-    <label>GitHub token
-      <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
-    </label>
-    <div class="actions">
-      <button class="btn" id="save-token" type="button">Save and test</button>
-      <button class="btn secondary" id="forget-token" type="button">Forget token</button>
-      <a class="btn secondary" href="index.html" style="text-decoration:none">View site</a>
-    </div>
-    <p class="small">No token yet? You can still write and preview below, then download the data file. Publishing needs the token.</p>
-  </section>
-
-  <div class="tabs" role="tablist" aria-label="Publishing tools">
-    <button class="tab" role="tab" aria-selected="true" data-panel="post-panel" type="button">New post</button>
-    <button class="tab" role="tab" aria-selected="false" data-panel="artifact-panel" type="button">New artifact</button>
-    <button class="tab" role="tab" aria-selected="false" data-panel="manage-panel" type="button">Manage</button>
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">Q's Desk</span>
+    <button class="nav-btn" data-view="home" aria-current="page" type="button">Home</button>
+    <button class="nav-btn" data-view="post" type="button">Write</button>
+    <button class="nav-btn" data-view="artifact" type="button">Made things</button>
+    <button class="nav-btn" data-view="manage" type="button">My stuff</button>
+    <a class="nav-btn" href="index.html" style="text-decoration:none">View site</a>
+    <span class="pill" id="conn-pill">Not connected yet</span>
   </div>
+</header>
 
-  <section class="card panel active" id="post-panel" aria-labelledby="post-title">
-    <h2 id="post-title">Journal post</h2>
-    <input id="post-id" type="hidden">
-    <label>Title<input id="post-title-input" placeholder="Gonna give it another go"></label>
-    <div class="row">
-      <label>Date<input id="post-date" type="date"></label>
-      <label>Tags, comma separated<input id="post-tags" placeholder="faith, family, writing"></label>
-    </div>
-    <label>Short excerpt<textarea id="post-excerpt" style="min-height:90px" placeholder="One or two lines that make somebody want to read."></textarea></label>
-    <label>Cover photo upload<input id="post-cover-file" type="file" accept="image/*"></label>
-    <label>Or cover image path or URL<input id="post-cover" placeholder="assets/portrait.jpg"></label>
-    <label>Post body<textarea id="post-body" placeholder="Write like you talk. Blank line starts a new paragraph. **bold**, *italic*, ## heading, and [links](https://example.com) work."></textarea></label>
-    <label class="check"><input id="post-published" type="checkbox" checked> Published, show it on the site</label>
-    <div class="actions">
-      <button class="btn" id="publish-post" type="button">Publish post</button>
-      <button class="btn secondary" id="preview-post" type="button">Preview</button>
-      <button class="btn secondary" id="download-post" type="button">Download JSON</button>
-      <button class="btn secondary" id="clear-post" type="button">Clear</button>
-    </div>
-    <div class="preview" id="post-preview" hidden></div>
-  </section>
+<main class="wrap">
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <p class="eyebrow">Your site, your words</p>
+    <h1>What are we<br>making today, Q?</h1>
+    <p class="lede">Pick one. Write like you talk, add a photo, press Publish. It shows up on all five designs at once. No code, ever.</p>
 
-  <section class="card panel" id="artifact-panel" aria-labelledby="artifact-title">
-    <h2 id="artifact-title">Artifact</h2>
-    <input id="artifact-id" type="hidden">
-    <label>Title<input id="artifact-title-input" placeholder="Painted Bible, spring collection"></label>
-    <div class="row">
-      <label>Type
-        <select id="artifact-type">
-          <option>Shop</option><option>Art</option><option>Home</option>
-          <option>Writing</option><option>Photo</option><option>Video</option><option>Other</option>
-        </select>
+    <div class="cards">
+      <button class="big-card" data-go="post" type="button">
+        <span class="icon">✍🏾</span><h3>Write a post</h3>
+        <p>A testimony, a family note, a home project, whatever is on your heart.</p>
+      </button>
+      <button class="big-card" data-go="artifact" type="button">
+        <span class="icon">🎨</span><h3>Add a made thing</h3>
+        <p>A painted Bible, a sign, a room you styled, a shop link.</p>
+      </button>
+      <button class="big-card" data-go="manage" type="button">
+        <span class="icon">🗂️</span><h3>Edit my stuff</h3>
+        <p>See everything you have published. Fix it, hide it, or delete it.</p>
+      </button>
+    </div>
+
+    <section class="panel" id="setup-panel">
+      <p class="eyebrow">One time only</p>
+      <h2 style="margin-top:10px">Connect your desk</h2>
+      <p class="lede">This is the only techy part, and you only do it once on this device. After that, publishing is one button.</p>
+      <div class="steps">
+        <div class="step" id="step-1"><b>1</b><strong>Alvin adds you</strong>
+          <p class="small">He adds your GitHub account to the site. If you do not have one, he will help you make one.</p></div>
+        <div class="step" id="step-2"><b>2</b><strong>Get your key</strong>
+          <p class="small">Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">this GitHub page</a>, choose only the <strong>quiana</strong> site, and set <strong>Contents</strong> to read and write. Copy the key it gives you.</p></div>
+        <div class="step" id="step-3"><b>3</b><strong>Paste it here</strong>
+          <p class="small">It stays on this device, like a saved password. It never goes on the website.</p></div>
+      </div>
+      <label>Your key
+        <input id="token" type="password" autocomplete="off" placeholder="Paste it here">
       </label>
-      <label>Date<input id="artifact-date" type="date"></label>
+      <div class="actions">
+        <button class="btn gold" id="connect-btn" type="button">Connect my desk</button>
+        <button class="btn secondary" id="forget-btn" type="button">Forget this key</button>
+      </div>
+      <p class="small" id="connect-note">You can write and preview right now without connecting. The key is only needed when you press Publish.</p>
+    </section>
+  </section>
+
+  <!-- POST EDITOR -->
+  <section class="view" id="view-post">
+    <p class="eyebrow">Journal</p>
+    <h1 style="font-size:clamp(2.4rem,6vw,4.4rem)">Write it like<br>you talk.</h1>
+    <div class="templates" aria-label="Post starters">
+      <button class="template" data-template="testimony" type="button"><strong>Testimony</strong><br><span class="small">What God did</span></button>
+      <button class="template" data-template="family" type="button"><strong>Family note</strong><br><span class="small">Life lately</span></button>
+      <button class="template" data-template="home" type="button"><strong>Home project</strong><br><span class="small">The Oaks</span></button>
+      <button class="template" data-template="shop" type="button"><strong>Shop update</strong><br><span class="small">New made thing</span></button>
     </div>
-    <label>Note<textarea id="artifact-note" style="min-height:90px" placeholder="What is it, why did you make it, where can people get it?"></textarea></label>
-    <label>Photo upload<input id="artifact-image-file" type="file" accept="image/*"></label>
-    <label>Or image path or URL<input id="artifact-image" placeholder="assets/bibles.jpg"></label>
-    <label>Link, Etsy or anywhere<input id="artifact-link" placeholder="https://..."></label>
-    <label>Or upload a file people can open<input id="artifact-file" type="file"></label>
-    <label class="check"><input id="artifact-published" type="checkbox" checked> Published, show it on the site</label>
-    <div class="actions">
-      <button class="btn" id="publish-artifact" type="button">Publish artifact</button>
-      <button class="btn secondary" id="download-artifact" type="button">Download JSON</button>
-      <button class="btn secondary" id="clear-artifact" type="button">Clear</button>
+
+    <div class="editor">
+      <div class="panel" style="margin:0">
+        <input id="p-id" type="hidden">
+        <label style="margin-top:0">Title
+          <input id="p-title" class="title-input" type="text" placeholder="Give it a title">
+        </label>
+        <label>One or two lines that make somebody want to read
+          <textarea id="p-excerpt" rows="2" placeholder="Short and sweet. This shows on the home page."></textarea>
+        </label>
+        <label>Cover photo <span class="help">drag one in, or tap to choose</span></label>
+        <div class="dropzone" id="cover-drop">
+          <img id="cover-preview" alt="" hidden>
+          <strong>Drop a photo here</strong><br><span class="small">or tap to pick from your phone</span>
+          <input id="p-cover-file" type="file" accept="image/*">
+        </div>
+        <input id="p-cover-url" type="text" placeholder="Or paste an image link" style="margin-top:12px">
+        <label>What is this about?</label>
+        <div class="chips" id="tag-chips"></div>
+        <input id="p-tags" type="text" placeholder="Add your own, separated by commas" style="margin-top:12px">
+        <div class="toolbar" aria-label="Writing tools">
+          <button class="tool" data-format="bold" type="button"><b>B</b></button>
+          <button class="tool" data-format="italic" type="button"><i>I</i></button>
+          <button class="tool" data-format="heading" type="button">Heading</button>
+          <button class="tool" data-format="quote" type="button">Quote</button>
+          <button class="tool" data-format="link" type="button">Link</button>
+          <button class="tool" data-format="photo" type="button">Photo</button>
+          <input id="body-photo-file" type="file" accept="image/*" hidden>
+        </div>
+        <label>Your words
+          <textarea id="p-body" class="body-input" placeholder="Start anywhere. Blank line starts a new paragraph."></textarea>
+        </label>
+        <p class="small"><span id="word-count">0 words</span> · <span id="autosave-note">Draft saves on this device as you type.</span></p>
+        <label>Publish date <span class="help">pick a future date to schedule it</span>
+          <input id="p-date" type="date">
+        </label>
+        <div class="publish-bar">
+          <button class="btn secondary" id="post-draft" type="button">Save draft</button>
+          <span class="spacer"></span>
+          <span class="saved" id="post-ready"></span>
+          <button class="btn gold" id="post-publish" type="button" style="font-size:1.02rem;padding:14px 28px">Publish →</button>
+        </div>
+      </div>
+
+      <aside class="preview" aria-label="Live preview">
+        <p class="eyebrow" style="margin-bottom:14px">How it will look</p>
+        <div class="preview-card">
+          <img class="cover" id="preview-cover" src="assets/portrait.jpg" alt="">
+          <div class="preview-body">
+            <p class="meta" id="preview-meta">Today</p>
+            <h3 id="preview-title">Your title</h3>
+            <p id="preview-excerpt" style="color:var(--muted)"></p>
+            <div class="body" id="preview-body"></div>
+          </div>
+        </div>
+        <p class="small">This updates as you type. What you see is what your readers get, in every design.</p>
+      </aside>
     </div>
   </section>
 
-  <section class="card panel" id="manage-panel" aria-labelledby="manage-title">
-    <h2 id="manage-title">Manage</h2>
-    <p class="small">Edit loads the item back into its form. Delete removes it from the site. Both publish a new version to GitHub.</p>
-    <div class="actions"><button class="btn secondary" id="refresh-manage" type="button">Refresh list</button></div>
-    <h3>Posts</h3><div id="manage-posts"></div>
-    <h3>Artifacts</h3><div id="manage-artifacts"></div>
+  <!-- ARTIFACT EDITOR -->
+  <section class="view" id="view-artifact">
+    <p class="eyebrow">Artifacts</p>
+    <h1 style="font-size:clamp(2.4rem,6vw,4.4rem)">Show what<br>you made.</h1>
+    <div class="editor">
+      <div class="panel" style="margin:0">
+        <input id="a-id" type="hidden">
+        <label style="margin-top:0">Name it
+          <input id="a-title" class="title-input" type="text" placeholder="Painted Bible, spring colors">
+        </label>
+        <label>What kind of thing is it?</label>
+        <div class="chips" id="type-chips"></div>
+        <label>Photo <span class="help">drag one in, or tap to choose</span></label>
+        <div class="dropzone" id="image-drop">
+          <img id="image-preview" alt="" hidden>
+          <strong>Drop a photo here</strong><br><span class="small">or tap to pick from your phone</span>
+          <input id="a-image-file" type="file" accept="image/*">
+        </div>
+        <input id="a-image-url" type="text" placeholder="Or paste an image link" style="margin-top:12px">
+        <label>Tell its story
+          <textarea id="a-note" rows="4" placeholder="What is it, why did you make it, who is it for?"></textarea>
+        </label>
+        <label>Link people to it <span class="help">Etsy, Instagram, anywhere</span>
+          <input id="a-link" type="url" placeholder="https://">
+        </label>
+        <label>Or upload a file people can open
+          <input id="a-file" type="file" style="margin-top:9px">
+        </label>
+        <label>Publish date
+          <input id="a-date" type="date">
+        </label>
+        <div class="publish-bar">
+          <button class="btn secondary" id="artifact-draft" type="button">Save draft</button>
+          <span class="spacer"></span>
+          <button class="btn gold" id="artifact-publish" type="button" style="font-size:1.02rem;padding:14px 28px">Publish →</button>
+        </div>
+      </div>
+      <aside class="preview" aria-label="Live preview">
+        <p class="eyebrow" style="margin-bottom:14px">How it will look</p>
+        <div class="preview-card">
+          <img class="cover" id="a-preview-img" src="assets/bibles.jpg" alt="">
+          <div class="preview-body">
+            <p class="meta" id="a-preview-meta">Shop</p>
+            <h3 id="a-preview-title">Your made thing</h3>
+            <p id="a-preview-note" style="color:var(--muted)"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
   </section>
 
-  <p class="status" id="status" role="status" aria-live="polite">Ready.</p>
+  <!-- MANAGE -->
+  <section class="view" id="view-manage">
+    <p class="eyebrow">My stuff</p>
+    <h1 style="font-size:clamp(2.4rem,6vw,4.4rem)">Everything<br>you have made.</h1>
+    <div class="chips" id="manage-filters">
+      <button class="chip" data-filter="all" aria-pressed="true" type="button">Everything</button>
+      <button class="chip" data-filter="post" aria-pressed="false" type="button">Posts</button>
+      <button class="chip" data-filter="artifact" aria-pressed="false" type="button">Made things</button>
+      <button class="chip" data-filter="draft" aria-pressed="false" type="button">Drafts</button>
+    </div>
+    <label>Search
+      <input id="manage-search" type="text" placeholder="Type a word">
+    </label>
+    <div class="manage-grid" id="manage-grid"></div>
+  </section>
 </main>
 
+<dialog id="success" aria-labelledby="success-title">
+  <div class="dialog-inner">
+    <div class="big">🌱</div>
+    <h2 id="success-title">It is live.</h2>
+    <p id="success-text">Your words are on the site. Give it about a minute to appear everywhere.</p>
+    <div class="skin-links">
+      <a href="index.html" target="_blank" rel="noopener">Scrapbook</a>
+      <a href="garden.html" target="_blank" rel="noopener">Garden</a>
+      <a href="margin.html" target="_blank" rel="noopener">Margin</a>
+      <a href="table.html" target="_blank" rel="noopener">Table</a>
+      <a href="hymnal.html" target="_blank" rel="noopener">Hymnal</a>
+    </div>
+    <div class="actions" style="justify-content:center">
+      <button class="btn gold" id="success-copy" type="button">Copy link to share</button>
+      <button class="btn secondary" id="success-close" type="button">Keep writing</button>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const OWNER = 'arich2day', REPO = 'quiana', BRANCH = 'main';
-const $ = id => document.getElementById(id);
-const status = msg => { $('status').textContent = msg; };
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const slugify = v => String(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
-  .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70) || ('item-' + Date.now());
-const today = () => new Date().toISOString().slice(0,10);
-$('post-date').value = today(); $('artifact-date').value = today();
-$('token').value = localStorage.getItem('quiana-github-token') || '';
-
-document.querySelectorAll('.tab').forEach(tab => tab.onclick = () => {
-  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t === tab));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === tab.dataset.panel));
-  if (tab.dataset.panel === 'manage-panel') refreshManage();
-});
-function showPanel(id) { document.querySelector('[data-panel="' + id + '"]').click(); }
-
-function token() { return $('token').value.trim(); }
-function headers() {
-  return { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token(),
-           'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' };
+const OWNER='arich2day', REPO='quiana', BRANCH='main';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify=v=>String(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70)||('item-'+Date.now());
+const today=()=>new Date().toISOString().slice(0,10);
+let toastTimer;
+function toast(msg){
+  const el=$('toast'); el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),5200);
 }
-async function api(path, options = {}) {
-  const res = await fetch('https://api.github.com/repos/' + OWNER + '/' + REPO + path,
-    { ...options, headers: headers() });
-  if (res.status === 404 && options.allowMissing) return null;
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || ('GitHub said ' + res.status));
-  return data;
-}
-const b64encode = text => btoa(String.fromCharCode(...new TextEncoder().encode(text)));
-const b64decode = b64 => new TextDecoder().decode(
-  Uint8Array.from(atob(b64.replace(/\n/g,'')), c => c.charCodeAt(0)));
-async function getJsonFile(path) {
-  const file = await api('/contents/' + path + '?ref=' + BRANCH, { allowMissing: true });
-  if (!file) return { data: null, sha: null };
-  return { data: JSON.parse(b64decode(file.content)), sha: file.sha };
-}
-async function putFile(path, contentB64, message, sha) {
-  return api('/contents/' + path, { method: 'PUT', body: JSON.stringify({
-    message, content: contentB64, branch: BRANCH, ...(sha ? { sha } : {}) }) });
-}
-async function putJson(path, data, message) {
-  const current = await getJsonFile(path);
-  await putFile(path, b64encode(JSON.stringify(data, null, 2) + '\n'), message, current.sha);
-}
-function arrayBufferToB64(buffer) {
-  const bytes = new Uint8Array(buffer); let binary = '';
-  for (let i = 0; i < bytes.length; i += 0x8000)
-    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(binary);
-}
-async function uploadImage(file, slug, kind) {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.round(bitmap.width * scale);
-  canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-  const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', .86));
-  const path = 'assets/uploads/' + today() + '-' + slug + '-' + kind + '.jpg';
-  const existing = await api('/contents/' + path + '?ref=' + BRANCH, { allowMissing: true });
-  await putFile(path, arrayBufferToB64(await blob.arrayBuffer()),
-    'Upload ' + kind + ' for ' + slug, existing?.sha);
-  return path;
-}
-async function uploadAnyFile(file, slug) {
-  if (file.size > 20 * 1024 * 1024) throw new Error('That file is over 20 MB. Link to it instead.');
-  const safe = file.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-');
-  const path = 'assets/uploads/' + today() + '-' + slug + '-' + safe;
-  const existing = await api('/contents/' + path + '?ref=' + BRANCH, { allowMissing: true });
-  await putFile(path, arrayBufferToB64(await file.arrayBuffer()),
-    'Upload artifact file for ' + slug, existing?.sha);
-  return path;
-}
-function requireToken() {
-  if (!token()) throw new Error('Paste your GitHub token in the setup box first. Preview still works without it.');
-}
-
-$('save-token').onclick = async () => {
-  try {
-    requireToken();
-    localStorage.setItem('quiana-github-token', token());
-    const repo = await api('');
-    status('Connected to ' + repo.full_name + '. Permissions: ' +
-      Object.entries(repo.permissions || {}).filter(([,v]) => v).map(([k]) => k).join(', ') +
-      '.\nYou can publish now.');
-  } catch (e) { status('Could not connect. ' + e.message); }
-};
-$('forget-token').onclick = () => {
-  localStorage.removeItem('quiana-github-token'); $('token').value = '';
-  status('Token forgotten on this device.');
-};
-
-/* Draft autosave for the post form */
-const draftFields = ['post-title-input','post-excerpt','post-body','post-tags'];
-draftFields.forEach(id => {
-  $(id).value = localStorage.getItem('quiana-draft-' + id) || $(id).value;
-  $(id).addEventListener('input', () => localStorage.setItem('quiana-draft-' + id, $(id).value));
-});
-
-function mdLite(text) {
-  return String(text ?? '').split(/\n{2,}/).map(block => {
-    let html = esc(block.trim())
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-      .replace(/\n/g, '<br>');
-    return html.startsWith('## ') ? '<h3>' + html.slice(3) + '</h3>' : '<p>' + html + '</p>';
+function mdLite(text){
+  return String(text??'').split(/\n{2,}/).map(block=>{
+    let html=esc(block.trim())
+      .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+      .replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+|assets\/[^)\s]+|blob:[^)\s]+)\)/g,'<img src="$2" alt="$1">')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\n/g,'<br>');
+    if(html.startsWith('## ')) return '<h3>'+html.slice(3)+'</h3>';
+    if(html.startsWith('&gt; ')) return '<blockquote style="border-left:4px solid #f2c94c;margin:20px 0;padding-left:18px">'+html.slice(5)+'</blockquote>';
+    return '<p>'+html+'</p>';
   }).join('');
 }
-$('preview-post').onclick = () => {
-  const box = $('post-preview'); box.hidden = false;
-  box.innerHTML = '<h2>' + esc($('post-title-input').value || 'Untitled') + '</h2>' +
-    mdLite($('post-body').value || $('post-excerpt').value);
-  box.scrollIntoView({ behavior: 'smooth' });
-};
-$('clear-post').onclick = () => {
-  ['post-id','post-title-input','post-tags','post-excerpt','post-cover','post-body']
-    .forEach(id => { $(id).value = ''; localStorage.removeItem('quiana-draft-' + id); });
-  $('post-cover-file').value = ''; $('post-date').value = today(); $('post-published').checked = true;
-  $('post-preview').hidden = true; status('Post form cleared.');
-};
-$('clear-artifact').onclick = () => {
-  ['artifact-id','artifact-title-input','artifact-note','artifact-image','artifact-link']
-    .forEach(id => $(id).value = '');
-  $('artifact-image-file').value = ''; $('artifact-file').value = '';
-  $('artifact-date').value = today(); $('artifact-published').checked = true;
-  status('Artifact form cleared.');
-};
 
-async function publish(kind) {
-  const btn = $(kind === 'post' ? 'publish-post' : 'publish-artifact');
-  btn.disabled = true;
-  try {
-    requireToken();
-    if (kind === 'post') {
-      const title = $('post-title-input').value.trim();
-      if (!title || !$('post-body').value.trim()) throw new Error('A post needs a title and a body.');
-      const id = $('post-id').value || slugify(title);
-      let cover = $('post-cover').value.trim();
-      if ($('post-cover-file').files[0]) {
-        status('Uploading cover photo...');
-        cover = await uploadImage($('post-cover-file').files[0], id, 'cover');
-      }
-      const { data } = await getJsonFile('data/posts.json');
-      const posts = (data?.posts || []).filter(p => p.id !== id);
-      posts.unshift({ id, title, date: $('post-date').value || today(),
-        tags: $('post-tags').value.split(',').map(t => t.trim()).filter(Boolean),
-        excerpt: $('post-excerpt').value.trim(), cover,
-        body: $('post-body').value.trim(), published: $('post-published').checked });
-      posts.sort((a,b) => String(b.date).localeCompare(String(a.date)));
-      status('Publishing post...');
-      await putJson('data/posts.json', { posts }, 'Publish post: ' + title);
-      draftFields.forEach(f => localStorage.removeItem('quiana-draft-' + f));
-      status('Published. "' + title + '" will show in Journal within about a minute.\nLive: https://arich2day.github.io/quiana/#journal');
-    } else {
-      const title = $('artifact-title-input').value.trim();
-      if (!title) throw new Error('An artifact needs a title.');
-      const id = $('artifact-id').value || slugify(title);
-      let image = $('artifact-image').value.trim();
-      let link = $('artifact-link').value.trim();
-      if ($('artifact-image-file').files[0]) {
-        status('Uploading artifact photo...');
-        image = await uploadImage($('artifact-image-file').files[0], id, 'artifact');
-      }
-      if ($('artifact-file').files[0]) {
-        status('Uploading artifact file...');
-        link = await uploadAnyFile($('artifact-file').files[0], id);
-      }
-      const { data } = await getJsonFile('data/artifacts.json');
-      const artifacts = (data?.artifacts || []).filter(a => a.id !== id);
-      artifacts.unshift({ id, title, type: $('artifact-type').value,
-        date: $('artifact-date').value || today(), note: $('artifact-note').value.trim(),
-        image, link, published: $('artifact-published').checked });
-      artifacts.sort((a,b) => String(b.date).localeCompare(String(a.date)));
-      status('Publishing artifact...');
-      await putJson('data/artifacts.json', { artifacts }, 'Publish artifact: ' + title);
-      status('Published. "' + title + '" will show in Artifacts within about a minute.\nLive: https://arich2day.github.io/quiana/#artifacts');
-    }
-  } catch (e) { status('Not published. ' + e.message); }
-  btn.disabled = false;
+/* Navigation */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+  document.querySelectorAll('.nav-btn[data-view]').forEach(b=>
+    b.setAttribute('aria-current',b.dataset.view===name?'page':'false'));
+  if(name==='manage') refreshManage();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function downloadJson(name, data) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  a.download = name; a.click(); URL.revokeObjectURL(a.href);
-}
-$('download-post').onclick = () => downloadJson('post.json', { posts: [{
-  id: $('post-id').value || slugify($('post-title-input').value), title: $('post-title-input').value,
-  date: $('post-date').value, tags: $('post-tags').value.split(',').map(t => t.trim()).filter(Boolean),
-  excerpt: $('post-excerpt').value, cover: $('post-cover').value, body: $('post-body').value,
-  published: $('post-published').checked }] });
-$('download-artifact').onclick = () => downloadJson('artifact.json', { artifacts: [{
-  id: $('artifact-id').value || slugify($('artifact-title-input').value), title: $('artifact-title-input').value,
-  type: $('artifact-type').value, date: $('artifact-date').value, note: $('artifact-note').value,
-  image: $('artifact-image').value, link: $('artifact-link').value,
-  published: $('artifact-published').checked }] });
-$('publish-post').onclick = () => publish('post');
-$('publish-artifact').onclick = () => publish('artifact');
+document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showView(b.dataset.go));
 
-async function loadLocal(path) {
-  const res = await fetch(path + '?v=' + Date.now());
-  return res.ok ? res.json() : {};
+/* Connection */
+$('token').value=localStorage.getItem('quiana-github-token')||'';
+function token(){return $('token').value.trim()}
+function setConnected(ready){
+  const pill=$('conn-pill');
+  pill.textContent=ready?'Connected ✓':'Not connected yet';
+  pill.classList.toggle('ready',ready);
+  ['step-1','step-2','step-3'].forEach(id=>$(id).classList.toggle('done',ready));
+  $('connect-note').textContent=ready
+    ? 'You are connected. Press Publish whenever you are ready, it just works now.'
+    : 'You can write and preview right now without connecting. The key is only needed when you press Publish.';
 }
-async function refreshManage() {
-  try {
-    const [postsData, artifactsData] = await Promise.all([
-      loadLocal('data/posts.json'), loadLocal('data/artifacts.json')]);
-    const render = (items, kind) => items.length ? items.map(item =>
-      '<div class="item"><div><strong>' + esc(item.title) + '</strong><br><small>' +
-      esc(item.date) + (item.published === false ? ' · draft' : ' · live') + '</small></div>' +
-      '<div class="actions"><button class="btn secondary" data-edit="' + kind + ':' + esc(item.id) + '" type="button">Edit</button>' +
-      '<button class="btn secondary" data-delete="' + kind + ':' + esc(item.id) + '" type="button">Delete</button></div></div>'
-    ).join('') : '<p class="small">Nothing yet.</p>';
-    $('manage-posts').innerHTML = render(postsData.posts || [], 'post');
-    $('manage-artifacts').innerHTML = render(artifactsData.artifacts || [], 'artifact');
-    window._manageData = { post: postsData.posts || [], artifact: artifactsData.artifacts || [] };
-    document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => editItem(b.dataset.edit));
-    document.querySelectorAll('[data-delete]').forEach(b => b.onclick = () => deleteItem(b.dataset.delete));
-  } catch (e) { status('Could not load the list. ' + e.message); }
+setConnected(Boolean(token()));
+function headers(){
+  return {'Accept':'application/vnd.github+json','Authorization':'Bearer '+token(),
+    'X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'};
 }
-$('refresh-manage').onclick = refreshManage;
+async function api(path,options={}){
+  const res=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO+path,
+    {...options,headers:headers()});
+  if(res.status===404&&options.allowMissing) return null;
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.message||('GitHub said '+res.status));
+  return data;
+}
+$('connect-btn').onclick=async()=>{
+  if(!token()){toast('Paste your key first, then press Connect.');return}
+  $('connect-btn').disabled=true;
+  try{
+    const repo=await api('');
+    if(!repo.permissions?.push) throw new Error('This key can look but cannot publish. Ask Alvin to add you to the site, then make a fresh key.');
+    localStorage.setItem('quiana-github-token',token());
+    setConnected(true);
+    toast('Connected. Your desk is ready, Q. 🌱');
+  }catch(e){toast('Not connected yet. '+e.message)}
+  $('connect-btn').disabled=false;
+};
+$('forget-btn').onclick=()=>{
+  localStorage.removeItem('quiana-github-token');$('token').value='';setConnected(false);
+  toast('Key forgotten on this device.');
+};
+function requireToken(){
+  if(!token()){showView('home');throw new Error('Connect your desk once first. The steps are right here, and your writing is saved.')}
+}
 
-function editItem(key) {
-  const [kind, id] = key.split(':');
-  const item = window._manageData[kind].find(x => x.id === id);
-  if (!item) return;
-  if (kind === 'post') {
-    $('post-id').value = item.id; $('post-title-input').value = item.title;
-    $('post-date').value = item.date; $('post-tags').value = (item.tags || []).join(', ');
-    $('post-excerpt').value = item.excerpt || ''; $('post-cover').value = item.cover || '';
-    $('post-body').value = item.body || ''; $('post-published').checked = item.published !== false;
-    showPanel('post-panel');
-  } else {
-    $('artifact-id').value = item.id; $('artifact-title-input').value = item.title;
-    $('artifact-type').value = item.type || 'Other'; $('artifact-date').value = item.date;
-    $('artifact-note').value = item.note || ''; $('artifact-image').value = item.image || '';
-    $('artifact-link').value = item.link || ''; $('artifact-published').checked = item.published !== false;
-    showPanel('artifact-panel');
+/* GitHub file helpers */
+const b64encode=text=>btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+const b64decode=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+async function getJsonFile(path){
+  const file=await api('/contents/'+path+'?ref='+BRANCH,{allowMissing:true});
+  return file?{data:JSON.parse(b64decode(file.content)),sha:file.sha}:{data:null,sha:null};
+}
+async function putFile(path,contentB64,message,sha){
+  return api('/contents/'+path,{method:'PUT',body:JSON.stringify({
+    message,content:contentB64,branch:BRANCH,...(sha?{sha}:{})})});
+}
+async function putJson(path,data,message){
+  const current=await getJsonFile(path);
+  await putFile(path,b64encode(JSON.stringify(data,null,2)+'\n'),message,current.sha);
+}
+function bufferToB64(buffer){
+  const bytes=new Uint8Array(buffer);let binary='';
+  for(let i=0;i<bytes.length;i+=0x8000) binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+  return btoa(binary);
+}
+async function uploadImage(file,slug,kind){
+  const bitmap=await createImageBitmap(file);
+  const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);
+  canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',.86));
+  const path='assets/uploads/'+today()+'-'+slug+'-'+kind+'.jpg';
+  const existing=await api('/contents/'+path+'?ref='+BRANCH,{allowMissing:true});
+  await putFile(path,bufferToB64(await blob.arrayBuffer()),'Upload '+kind+' for '+slug,existing?.sha);
+  return path;
+}
+async function uploadAnyFile(file,slug){
+  if(file.size>20*1024*1024) throw new Error('That file is over 20 MB. Link to it instead.');
+  const safe=file.name.toLowerCase().replace(/[^a-z0-9.]+/g,'-');
+  const path='assets/uploads/'+today()+'-'+slug+'-'+safe;
+  const existing=await api('/contents/'+path+'?ref='+BRANCH,{allowMissing:true});
+  await putFile(path,bufferToB64(await file.arrayBuffer()),'Upload file for '+slug,existing?.sha);
+  return path;
+}
+
+/* Chips */
+function makeChips(wrapId,values,single){
+  const wrap=$(wrapId);
+  wrap.innerHTML=values.map((v,i)=>
+    '<button class="chip" type="button" data-value="'+esc(v)+'" aria-pressed="'+(single&&i===0)+'">'+esc(v)+'</button>').join('');
+  wrap.querySelectorAll('.chip').forEach(chip=>chip.onclick=()=>{
+    if(single) wrap.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===chip));
+    else chip.setAttribute('aria-pressed',chip.getAttribute('aria-pressed')!=='true');
+    updatePreviews();
+  });
+  return {
+    values:()=>[...wrap.querySelectorAll('.chip[aria-pressed="true"]')].map(c=>c.dataset.value),
+    set(vals){wrap.querySelectorAll('.chip').forEach(c=>
+      c.setAttribute('aria-pressed',vals.includes(c.dataset.value)))},
+    value(){return this.values()[0]||values[0]}
+  };
+}
+const tagChips=makeChips('tag-chips',['Faith','Family','Home','Making','Healing','Writing'],false);
+const typeChips=makeChips('type-chips',['Shop','Art','Home','Writing','Photo','Video','Other'],true);
+
+/* Dropzones */
+function dropzone(zoneId,inputId,previewId,onFile){
+  const zone=$(zoneId),input=$(inputId),preview=$(previewId);
+  zone.onclick=()=>input.click();
+  input.onchange=()=>{if(input.files[0]) show(input.files[0])};
+  ['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('drag')}));
+  ['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('drag')}));
+  zone.addEventListener('drop',e=>{
+    const file=e.dataTransfer.files[0];
+    if(file){const dt=new DataTransfer();dt.items.add(file);input.files=dt.files;show(file)}
+  });
+  function show(file){
+    preview.src=URL.createObjectURL(file);preview.hidden=false;onFile&&onFile(file);
   }
-  status('Loaded "' + item.title + '". Change what you want, then publish again.');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return {show};
 }
-async function deleteItem(key) {
-  const [kind, id] = key.split(':');
-  const item = window._manageData[kind].find(x => x.id === id);
-  if (!confirm('Delete "' + item.title + '" from the site?')) return;
-  try {
+const coverDrop=dropzone('cover-drop','p-cover-file','cover-preview',()=>updatePreviews());
+const imageDrop=dropzone('image-drop','a-image-file','image-preview',()=>updatePreviews());
+
+/* Templates */
+const TEMPLATES={
+  testimony:{title:'',excerpt:'',tags:['Faith'],body:'Here is what happened.\n\n## What I was carrying\n\n\n## What God did\n\n\n## What I know now\n\n— Q'},
+  family:{title:'Life lately',excerpt:'',tags:['Family'],body:'A little update from our house.\n\n\n— Q'},
+  home:{title:'',excerpt:'',tags:['Home'],body:'This corner of The Oaks needed some love.\n\n## Before\n\n\n## What I changed\n\n\n## Why it works now\n\n— Q'},
+  shop:{title:'New in the shop',excerpt:'',tags:['Making'],body:'I made something new.\n\n\nYou can find it in Artifacts.\n\n— Q'}
+};
+document.querySelectorAll('[data-template]').forEach(btn=>btn.onclick=()=>{
+  const t=TEMPLATES[btn.dataset.template];
+  if($('p-body').value.trim()&&!confirm('Replace what you have written with this starter?'))return;
+  $('p-title').value=t.title;$('p-excerpt').value=t.excerpt;$('p-body').value=t.body;
+  tagChips.set(t.tags);updatePreviews();saveDraft();
+  toast('Starter loaded. Make it yours.');
+});
+
+/* Toolbar */
+const pendingPhotos=new Map();
+function wrapSelection(before,after,placeholder){
+  const ta=$('p-body'),start=ta.selectionStart,end=ta.selectionEnd;
+  const selected=ta.value.slice(start,end)||placeholder;
+  ta.value=ta.value.slice(0,start)+before+selected+after+ta.value.slice(end);
+  ta.focus();ta.setSelectionRange(start+before.length,start+before.length+selected.length);
+  updatePreviews();saveDraft();
+}
+document.querySelectorAll('[data-format]').forEach(btn=>btn.onclick=()=>{
+  const kind=btn.dataset.format;
+  if(kind==='bold')wrapSelection('**','**','bold words');
+  if(kind==='italic')wrapSelection('*','*','soft words');
+  if(kind==='heading')wrapSelection('\n\n## ','\n\n','Heading');
+  if(kind==='quote')wrapSelection('\n\n> ','\n\n','Words that stuck');
+  if(kind==='link'){
+    const url=prompt('Paste the link:','https://');
+    if(url)wrapSelection('[',']('+url+')','link words');
+  }
+  if(kind==='photo')$('body-photo-file').click();
+});
+$('body-photo-file').onchange=()=>{
+  const file=$('body-photo-file').files[0];if(!file)return;
+  const url=URL.createObjectURL(file);
+  pendingPhotos.set(url,file);
+  wrapSelection('\n\n![Photo](',')\n\n',url);
+  toast('Photo added. It uploads when you publish.');
+};
+
+/* Live preview + autosave */
+function fmtDate(v){
+  const d=new Date(v+'T12:00:00');
+  return isNaN(d)?v:d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+}
+function updatePreviews(){
+  const coverFile=$('p-cover-file').files[0];
+  $('preview-cover').src=coverFile?URL.createObjectURL(coverFile)
+    :($('p-cover-url').value.trim()||'assets/portrait.jpg');
+  $('preview-title').textContent=$('p-title').value.trim()||'Your title';
+  $('preview-excerpt').textContent=$('p-excerpt').value.trim();
+  const tags=[...tagChips.values(),...$('p-tags').value.split(',').map(t=>t.trim()).filter(Boolean)];
+  $('preview-meta').textContent=fmtDate($('p-date').value||today())+(tags.length?' · '+tags.join(' · '):'');
+  $('preview-body').innerHTML=mdLite($('p-body').value)||'<p style="color:var(--muted)">Your words will appear here.</p>';
+  const words=$('p-body').value.trim()?$('p-body').value.trim().split(/\s+/).length:0;
+  $('word-count').textContent=words+' words · about '+Math.max(1,Math.round(words/200))+' minute read';
+  $('post-ready').textContent=$('p-title').value.trim()&&$('p-body').value.trim()?'Ready when you are ✓':'Needs a title and some words';
+  const imgFile=$('a-image-file').files[0];
+  $('a-preview-img').src=imgFile?URL.createObjectURL(imgFile)
+    :($('a-image-url').value.trim()||'assets/bibles.jpg');
+  $('a-preview-title').textContent=$('a-title').value.trim()||'Your made thing';
+  $('a-preview-note').textContent=$('a-note').value.trim();
+  $('a-preview-meta').textContent=typeChips.value()+' · '+fmtDate($('a-date').value||today());
+}
+let saveTimer;
+function saveDraft(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    localStorage.setItem('quiana-desk-draft',JSON.stringify({
+      id:$('p-id').value,title:$('p-title').value,excerpt:$('p-excerpt').value,
+      body:$('p-body').value,tags:$('p-tags').value,chosenTags:tagChips.values(),
+      cover:$('p-cover-url').value,date:$('p-date').value
+    }));
+    $('autosave-note').textContent='Saved on this device just now.';
+  },500);
+}
+['p-title','p-excerpt','p-body','p-tags','p-cover-url','p-date',
+ 'a-title','a-note','a-image-url','a-link','a-date'].forEach(id=>{
+  $(id).addEventListener('input',()=>{updatePreviews();saveDraft()});
+});
+$('p-date').value=today();$('a-date').value=today();
+try{
+  const draft=JSON.parse(localStorage.getItem('quiana-desk-draft')||'null');
+  if(draft&&(draft.title||draft.body)){
+    $('p-id').value=draft.id||'';$('p-title').value=draft.title||'';
+    $('p-excerpt').value=draft.excerpt||'';$('p-body').value=draft.body||'';
+    $('p-tags').value=draft.tags||'';$('p-cover-url').value=draft.cover||'';
+    if(draft.date)$('p-date').value=draft.date;
+    tagChips.set(draft.chosenTags||[]);
+    $('autosave-note').textContent='Welcome back. Your draft was right where you left it.';
+  }
+}catch{}
+updatePreviews();
+const startView={'#write':'post','#made':'artifact','#stuff':'manage'}[location.hash];
+if(startView)showView(startView);
+
+/* Publishing */
+let lastShareUrl='https://arich2day.github.io/quiana/garden.html';
+function celebrate(title,url){
+  lastShareUrl=url;
+  $('success-text').textContent='"'+title+'" is on the site, in all five designs. Give it about a minute to appear everywhere.';
+  $('success').showModal();
+}
+$('success-close').onclick=()=>$('success').close();
+$('success-copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(lastShareUrl);toast('Link copied. Send it to somebody. 💛')}
+  catch{toast(lastShareUrl)}
+};
+async function publishPost(asDraft){
+  const btn=asDraft?$('post-draft'):$('post-publish');btn.disabled=true;
+  try{
     requireToken();
-    const path = kind === 'post' ? 'data/posts.json' : 'data/artifacts.json';
-    const field = kind === 'post' ? 'posts' : 'artifacts';
-    const { data } = await getJsonFile(path);
-    const kept = (data?.[field] || []).filter(x => x.id !== id);
-    await putJson(path, { [field]: kept }, 'Delete ' + kind + ': ' + item.title);
-    status('Deleted "' + item.title + '". The live page updates within about a minute.');
+    const title=$('p-title').value.trim();
+    if(!title||!$('p-body').value.trim())throw new Error('Give it a title and some words first.');
+    const id=$('p-id').value||slugify(title);
+    let cover=$('p-cover-url').value.trim();
+    if($('p-cover-file').files[0]){toast('Uploading your cover photo...');cover=await uploadImage($('p-cover-file').files[0],id,'cover')}
+    let body=$('p-body').value.trim();
+    for(const [url,file] of pendingPhotos){
+      if(body.includes(url)){toast('Uploading a photo from your post...');body=body.replaceAll(url,await uploadImage(file,id,'photo'))}
+    }
+    const {data}=await getJsonFile('data/posts.json');
+    const posts=(data?.posts||[]).filter(p=>p.id!==id);
+    posts.unshift({id,title,date:$('p-date').value||today(),
+      tags:[...new Set([...tagChips.values(),...$('p-tags').value.split(',').map(t=>t.trim()).filter(Boolean)])],
+      excerpt:$('p-excerpt').value.trim(),cover,body,published:!asDraft});
+    posts.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    toast(asDraft?'Saving your draft...':'Publishing...');
+    await putJson('data/posts.json',{posts},(asDraft?'Save draft: ':'Publish post: ')+title);
+    $('p-id').value=id;pendingPhotos.clear();
+    localStorage.removeItem('quiana-desk-draft');
+    if(asDraft)toast('Draft saved. Only you can see it in My stuff.');
+    else celebrate(title,'https://arich2day.github.io/quiana/garden.html#post/'+id);
+  }catch(e){toast(e.message)}
+  btn.disabled=false;
+}
+async function publishArtifact(asDraft){
+  const btn=asDraft?$('artifact-draft'):$('artifact-publish');btn.disabled=true;
+  try{
+    requireToken();
+    const title=$('a-title').value.trim();
+    if(!title)throw new Error('Name your made thing first.');
+    const id=$('a-id').value||slugify(title);
+    let image=$('a-image-url').value.trim(),link=$('a-link').value.trim();
+    if($('a-image-file').files[0]){toast('Uploading your photo...');image=await uploadImage($('a-image-file').files[0],id,'artifact')}
+    if($('a-file').files[0]){toast('Uploading your file...');link=await uploadAnyFile($('a-file').files[0],id)}
+    const {data}=await getJsonFile('data/artifacts.json');
+    const artifacts=(data?.artifacts||[]).filter(a=>a.id!==id);
+    artifacts.unshift({id,title,type:typeChips.value(),date:$('a-date').value||today(),
+      note:$('a-note').value.trim(),image,link,published:!asDraft});
+    artifacts.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    toast(asDraft?'Saving your draft...':'Publishing...');
+    await putJson('data/artifacts.json',{artifacts},(asDraft?'Save draft: ':'Publish artifact: ')+title);
+    $('a-id').value=id;
+    if(asDraft)toast('Draft saved. Only you can see it in My stuff.');
+    else celebrate(title,'https://arich2day.github.io/quiana/garden.html#artifacts');
+  }catch(e){toast(e.message)}
+  btn.disabled=false;
+}
+$('post-publish').onclick=()=>publishPost(false);
+$('post-draft').onclick=()=>publishPost(true);
+$('artifact-publish').onclick=()=>publishArtifact(false);
+$('artifact-draft').onclick=()=>publishArtifact(true);
+
+/* Manage */
+let manageItems=[],manageFilter='all';
+async function loadLocal(path){
+  const res=await fetch(path+'?v='+Date.now());
+  return res.ok?res.json():{};
+}
+async function refreshManage(){
+  try{
+    const [posts,artifacts]=await Promise.all([loadLocal('data/posts.json'),loadLocal('data/artifacts.json')]);
+    manageItems=[
+      ...(posts.posts||[]).map(p=>({kind:'post',...p})),
+      ...(artifacts.artifacts||[]).map(a=>({kind:'artifact',...a}))
+    ].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+    renderManage();
+  }catch(e){toast('Could not load your stuff. '+e.message)}
+}
+function renderManage(){
+  const query=$('manage-search').value.trim().toLowerCase();
+  const shown=manageItems.filter(item=>{
+    if(manageFilter==='post'&&item.kind!=='post')return false;
+    if(manageFilter==='artifact'&&item.kind!=='artifact')return false;
+    if(manageFilter==='draft'&&item.published!==false)return false;
+    return !query||(item.title+' '+(item.excerpt||item.note||'')).toLowerCase().includes(query);
+  });
+  $('manage-grid').innerHTML=shown.length?shown.map(item=>{
+    const img=item.cover||item.image||'assets/portrait.jpg';
+    const live=item.published!==false&&String(item.date)<=today();
+    return '<article class="item"><img src="'+esc(img)+'" alt="">'+
+      '<div class="item-body"><p class="meta">'+(item.kind==='post'?'Post':'Made thing')+' · '+fmtDate(item.date)+'</p>'+
+      '<h3>'+esc(item.title)+'</h3><p style="color:var(--muted)">'+esc(item.excerpt||item.note||'')+'</p>'+
+      '<span class="badge '+(live?'live':'draft')+'">'+(live?'Live':item.published===false?'Draft':'Scheduled')+'</span>'+
+      '<div class="actions"><button class="btn" data-edit="'+item.kind+':'+esc(item.id)+'" type="button">Edit</button>'+
+      '<button class="btn secondary" data-delete="'+item.kind+':'+esc(item.id)+'" type="button">Delete</button></div></div></article>';
+  }).join(''):'<div class="panel">Nothing here yet. Write your first post.</div>';
+  document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editItem(b.dataset.edit));
+  document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteItem(b.dataset.delete));
+}
+document.querySelectorAll('#manage-filters .chip').forEach(chip=>chip.onclick=()=>{
+  manageFilter=chip.dataset.filter;
+  document.querySelectorAll('#manage-filters .chip').forEach(c=>c.setAttribute('aria-pressed',c===chip));
+  renderManage();
+});
+$('manage-search').addEventListener('input',renderManage);
+function editItem(key){
+  const [kind,id]=key.split(':');
+  const item=manageItems.find(x=>x.kind===kind&&x.id===id);
+  if(!item)return;
+  if(kind==='post'){
+    $('p-id').value=item.id;$('p-title').value=item.title;$('p-date').value=item.date;
+    $('p-excerpt').value=item.excerpt||'';$('p-body').value=item.body||'';
+    $('p-cover-url').value=item.cover||'';
+    const known=['Faith','Family','Home','Making','Healing','Writing'];
+    tagChips.set((item.tags||[]).filter(t=>known.includes(t)));
+    $('p-tags').value=(item.tags||[]).filter(t=>!known.includes(t)).join(', ');
+    if(item.cover){$('cover-preview').src=item.cover;$('cover-preview').hidden=false}
+    showView('post');
+  }else{
+    $('a-id').value=item.id;$('a-title').value=item.title;$('a-date').value=item.date;
+    typeChips.set([item.type||'Other']);$('a-note').value=item.note||'';
+    $('a-image-url').value=item.image||'';$('a-link').value=item.link||'';
+    if(item.image){$('image-preview').src=item.image;$('image-preview').hidden=false}
+    showView('artifact');
+  }
+  updatePreviews();
+  toast('Loaded "'+item.title+'". Change what you want, then publish again.');
+}
+async function deleteItem(key){
+  const [kind,id]=key.split(':');
+  const item=manageItems.find(x=>x.kind===kind&&x.id===id);
+  if(!confirm('Delete "'+item.title+'" from the site? This cannot be undone.'))return;
+  try{
+    requireToken();
+    const path=kind==='post'?'data/posts.json':'data/artifacts.json';
+    const field=kind==='post'?'posts':'artifacts';
+    const {data}=await getJsonFile(path);
+    await putJson(path,{[field]:(data?.[field]||[]).filter(x=>x.id!==id)},
+      'Delete '+kind+': '+item.title);
+    toast('Deleted "'+item.title+'".');
     refreshManage();
-  } catch (e) { status('Not deleted. ' + e.message); }
+  }catch(e){toast(e.message)}
 }
 </script>
 </body>

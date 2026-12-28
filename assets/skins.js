@@ -18,10 +18,13 @@ function mdLite(text) {
     let html = esc(block.trim())
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+      .replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+|assets\/[^)\s]+)\)/g, '<img src="$2" alt="$1" style="width:100%;border-radius:14px;margin:18px 0">')
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
         '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/\n/g, '<br>');
-    return html.startsWith('## ') ? '<h4>' + html.slice(3) + '</h4>' : '<p>' + html + '</p>';
+    if (html.startsWith('## ')) return '<h4>' + html.slice(3) + '</h4>';
+    if (html.startsWith('&gt; ')) return '<blockquote style="border-left:4px solid #f2c94c;margin:24px 0;padding:4px 0 4px 20px;font-size:1.2em">' + html.slice(5) + '</blockquote>';
+    return '<p>' + html + '</p>';
   }).join('');
 }
 async function loadJson(path, fallback) {
@@ -180,7 +183,7 @@ if (reader) {
   reader.addEventListener('click', e => { if (e.target === reader) reader.close(); });
 }
 loadJson('data/posts.json', { posts: [] }).then(data => {
-  allPosts = (data.posts || []).filter(p => p.published !== false)
+  allPosts = (data.posts || []).filter(p => p.published !== false && String(p.date) <= new Date().toISOString().slice(0,10))
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const grid = document.getElementById('post-grid');
   if (!grid) return;
@@ -199,7 +202,7 @@ loadJson('data/posts.json', { posts: [] }).then(data => {
 
 /* Artifacts */
 loadJson('data/artifacts.json', { artifacts: [] }).then(data => {
-  const items = (data.artifacts || []).filter(a => a.published !== false)
+  const items = (data.artifacts || []).filter(a => a.published !== false && String(a.date) <= new Date().toISOString().slice(0,10))
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const filters = document.getElementById('artifact-filters');
   const grid = document.getElementById('artifact-grid');
