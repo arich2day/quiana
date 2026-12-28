@@ -64,30 +64,34 @@ img{display:block;max-width:100%}
 .clip{position:absolute;z-index:8;width:170px;height:52px;border:5px solid #4c4c4c;border-radius:999px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22));pointer-events:none}
 .clip::after{content:"";position:absolute;right:5px;top:50%;transform:translateY(-50%);width:66%;height:44%;border:5px solid #4c4c4c;border-radius:999px}
 .eyebrow{font-size:clamp(.82rem,1.6vw,1.05rem);letter-spacing:.14em;text-transform:uppercase;font-weight:500}
-.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.2,1)}
-.reveal.pre{opacity:0;transform:translateY(26px)}
-.reveal.in{opacity:1;transform:none}
+.reveal{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.75,.2,1),filter .9s ease}
+.reveal.pre{opacity:0;transform:translateY(34px) scale(.985);filter:blur(7px)}
+.reveal.in{opacity:1;transform:none;filter:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tapeDrop{from{opacity:0;transform:translateX(-38%) translateY(-46px) rotate(-4deg)}to{opacity:.88;transform:translateX(-38%) rotate(-.5deg)}}
+@keyframes cardSettle{from{opacity:0;transform:rotate(5deg) translateY(38px) scale(1.04);filter:blur(5px)}to{opacity:1;transform:rotate(.7deg);filter:none}}
 
 /* HERO */
 .hero{padding:clamp(54px,7vw,86px) clamp(28px,6vw,76px) 34px;min-height:720px}
-.hero .tape-top{width:min(430px,52%);height:88px;top:0;left:50%;transform:translateX(-38%) rotate(-.5deg)}
+.hero .tape-top{width:min(430px,52%);height:88px;top:0;left:50%;transform:translateX(-38%) rotate(-.5deg);animation:tapeDrop .9s .15s cubic-bezier(.2,.8,.2,1) both}
 .hero .pin{top:42px;left:50%;transform:translateX(-20%) rotate(-7deg)}
 .hero .tape-side{width:150px;height:260px;right:-72px;top:330px;transform:rotate(2deg)}
 .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:start;margin-top:26px}
 .hero-copy{position:relative;z-index:3;padding-top:34px}
+.hero-copy .eyebrow{animation:fadeUp .8s .1s ease both}
 h1{
   margin:18px 0 0;font-family:"Space Grotesk","IBM Plex Mono",sans-serif;
   font-size:clamp(4.4rem,11.5vw,9.4rem);line-height:.88;letter-spacing:-.055em;font-weight:700;text-transform:uppercase;
 }
 h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 h1 .word{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-h1 .line:nth-child(2) .word{animation-delay:.14s}
-@keyframes rise{from{transform:translateY(108%) rotate(2deg)}to{transform:none}}
+h1 .line:nth-child(2) .word{animation-delay:.22s}
+@keyframes rise{from{transform:translateY(108%) rotate(2deg);filter:blur(9px)}to{transform:none;filter:none}}
 .photo-card{
   position:relative;z-index:2;margin-left:-9%;margin-top:6px;background:var(--paper-2);padding:20px 20px 22px;
   border-radius:8px;box-shadow:0 18px 45px rgba(40,35,25,.20),0 2px 8px rgba(0,0,0,.12);transform:rotate(.7deg);
   background-image:linear-gradient(rgba(90,140,130,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(90,140,130,.10) 1px,transparent 1px);
-  background-size:18px 18px;
+  background-size:18px 18px;animation:cardSettle 1.05s .18s cubic-bezier(.2,.8,.2,1) both;
 }
 .photo-card img{width:100%;aspect-ratio:1.08;object-fit:cover;object-position:50% 28%;border-radius:14px}
 .photo-card .clip{width:196px;height:56px;right:-72px;top:74px}
@@ -97,10 +101,10 @@ h1 .line:nth-child(2) .word{animation-delay:.14s}
 .caption time{color:#8a857b;font-size:1.25rem}
 .tagline{
   position:relative;z-index:3;margin:58px 0 0;max-width:850px;
-  font-size:clamp(1.25rem,3vw,2rem);line-height:1.55;font-weight:500;
+  font-size:clamp(1.25rem,3vw,2rem);line-height:1.55;font-weight:500;animation:fadeUp .9s .62s ease both;
 }
 .tagline em{font-style:normal;background:linear-gradient(transparent 58%,rgba(242,201,76,.55) 58%)}
-.thanks{margin:38px 8px 0;text-align:right;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase}
+.thanks{margin:38px 8px 0;text-align:right;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;animation:fadeUp .9s .8s ease both}
 
 /* SOCIAL + LINKS */
 .socials{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--line);background:rgba(255,253,248,.72)}
@@ -119,8 +123,8 @@ h1 .line:nth-child(2) .word{animation-delay:.14s}
   text-decoration:none;overflow:hidden;
 }
 .link-row .thumb{overflow:hidden;position:relative}
-.link-row .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
-.link-row:hover .thumb img{transform:scale(1.06) rotate(.6deg)}
+.link-row .thumb img{width:100%;height:112%;object-fit:cover;transform:translateY(var(--py,-6%)) scale(1.04);transition:filter .7s;will-change:transform}
+.link-row:hover .thumb img{filter:saturate(1.12)}
 .link-copy{padding:clamp(28px,4.5vw,52px);display:flex;flex-direction:column;justify-content:center;position:relative}
 .link-copy small{letter-spacing:.14em;font-size:.9rem;text-transform:uppercase}
 .link-copy h2{
@@ -165,12 +169,11 @@ h1 .line:nth-child(2) .word{animation-delay:.14s}
 .quotes-head p{font-size:clamp(1.15rem,2.4vw,1.55rem);margin:0}
 .quotes>.clip{width:176px;height:54px;right:-34px;top:118px;transform:rotate(90deg);animation:sway 5s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:rotate(92deg)}50%{transform:rotate(88deg)}}
-.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px;align-items:start}
 .quote{
   position:relative;background:#fffdf8;border-radius:18px;padding:30px 28px 24px;min-height:390px;
   box-shadow:0 16px 38px rgba(45,38,25,.15);display:flex;flex-direction:column;
 }
-.quote:nth-child(2){transform:translateY(26px) rotate(.6deg)}
+
 .quote:nth-child(3){transform:rotate(-.5deg)}
 .quote::before{content:"“";position:absolute;right:10px;top:-38px;font-family:Georgia,serif;font-size:11rem;color:rgba(23,66,57,.09)}
 .quote .tape{width:170px;height:44px;top:-20px;left:50%;transform:translateX(-50%) rotate(-2deg)}
@@ -182,6 +185,35 @@ h1 .line:nth-child(2) .word{animation-delay:.14s}
 .person h3 span{display:block;margin-top:5px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#666}
 blockquote{margin:26px 0;font-size:1.08rem;line-height:1.62;position:relative}
 .quote footer{margin-top:auto;border-top:2px dotted #999;padding-top:16px;display:flex;justify-content:space-between;font-size:.78rem;color:#666}
+
+/* SLIDESHOW + CAROUSEL CONTROLS */
+.stage{position:relative;background:#fff;padding:12px 12px 54px;box-shadow:0 20px 48px rgba(45,38,25,.20);transform:rotate(-.4deg)}
+.stage .tape{width:190px;height:48px;top:-20px;left:50%;transform:translateX(-50%) rotate(-3deg);z-index:9}
+.slides{position:relative;aspect-ratio:16/9;overflow:hidden;background:#ddd;touch-action:pan-y}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.035) rotate(.4deg);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.slide.active{opacity:1;transform:none;pointer-events:auto;z-index:2}
+.slide img{width:100%;height:100%;object-fit:cover}
+.slide.active img{animation:kenburns 5.2s ease both}
+@keyframes kenburns{from{transform:scale(1.07)}to{transform:scale(1)}}
+.slide figcaption{position:absolute;left:16px;bottom:16px;background:rgba(248,244,236,.94);padding:9px 14px;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4px 0}
+.count{font-size:.85rem;letter-spacing:.14em}
+.controls{display:flex;align-items:center;gap:10px}
+.ctl{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;font:inherit;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s,transform .25s}
+.ctl:hover,.ctl:focus-visible{background:var(--ink);color:var(--paper);transform:translateY(-2px);outline:none}
+.dots{display:flex;gap:8px}
+.dot{width:11px;height:11px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0;cursor:pointer;transition:background .25s,transform .25s}
+.dot[aria-current="true"]{background:var(--ink);transform:scale(1.25)}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+.thumb-btn{border:3px solid transparent;background:#fff;padding:5px;cursor:pointer;box-shadow:0 8px 20px rgba(45,38,25,.14);transition:transform .3s,border-color .3s}
+.thumb-btn img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.thumb-btn:hover{transform:translateY(-4px) rotate(-1deg)}
+.thumb-btn[aria-current="true"]{border-color:var(--green);transform:translateY(-4px)}
+.quote-viewport{overflow:hidden;margin-top:52px;padding:26px 4px 34px;margin-inline:-4px}
+.quote-grid{display:flex;gap:22px;align-items:stretch;transition:transform .85s cubic-bezier(.2,.8,.2,1);will-change:transform;touch-action:pan-y}
+.quote{flex:0 0 43%;min-width:0}
+.quote:nth-child(2){transform:rotate(.6deg)}
+.quote-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:6px}
 
 /* CONTACT */
 .contact{padding:clamp(70px,9vw,110px) clamp(28px,7vw,92px) clamp(76px,9vw,116px);background:rgba(255,253,248,.72)}
@@ -222,11 +254,9 @@ input:focus,textarea:focus{border-bottom:3px solid var(--green);background:rgba(
   .link-copy p{font-size:1rem}.arrow{display:none}
   .about{grid-template-columns:1fr}.about .eyebrow{position:static}
   .collage{padding:30px 18px}.collage-head{align-items:start;flex-direction:column}.collage-head p{text-align:left}
-  .grid{gap:14px}
-  .s-ice,.s-home{grid-column:1/13}
-  .s-pink,.s-car,.s-street,.s-portrait{grid-column:span 6;aspect-ratio:.9}
-  .quote-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 28px;margin-inline:-8px}
-  .quote{flex:0 0 86%;scroll-snap-align:center;min-height:380px}
+  .slides{aspect-ratio:4/3.4}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .quote{flex:0 0 84%;min-height:380px}
   .quote:nth-child(2){transform:none}
   .quotes>.clip{width:128px;height:42px;right:-42px;top:88px}
   .corner{width:30px;height:30px}.c-tl{top:20px;left:20px}.c-tr{top:20px;right:20px}.c-bl{bottom:20px;left:20px}.c-br{bottom:20px;right:20px}
@@ -286,54 +316,92 @@ input:focus,textarea:focus{border-bottom:3px solid var(--green);background:rgba(
 
   <section class="about" id="about" aria-labelledby="about-title">
     <h2 class="eyebrow" id="about-title">About me:</h2>
-    <div class="about-copy reveal">
-      <p>My husband got me this blog back when we were dating in ’13. He thought it would be a good source of relief for me while I was going through radiation since I love to write, which it was!</p>
-      <p>Since then, I beat brain cancer, we got married, had three kids, moved to DMV, and a million other things. 2026 has been a bit nuts. We found out that I had a recurrent brain tumor, and my kids and I all got diagnosed with Level 1 ASD (previously Asperger’s).</p>
-      <p>I don’t keep up with this blog like I should, but I’ve got a lot of time on my hands right now so I’m <span class="hl">gonna give it another go!</span> Hope you come along!</p>
-      <p class="signature">— Q</p>
+    <div class="about-copy">
+      <p class="reveal">My husband got me this blog back when we were dating in ’13. He thought it would be a good source of relief for me while I was going through radiation since I love to write, which it was!</p>
+      <p class="reveal">Since then, I beat brain cancer, we got married, had three kids, moved to DMV, and a million other things. 2026 has been a bit nuts. We found out that I had a recurrent brain tumor, and my kids and I all got diagnosed with Level 1 ASD (previously Asperger’s).</p>
+      <p class="reveal">I don’t keep up with this blog like I should, but I’ve got a lot of time on my hands right now so I’m <span class="hl">gonna give it another go!</span> Hope you come along!</p>
+      <p class="signature reveal">— Q</p>
     </div>
   </section>
 
   <section class="collage" id="collage" aria-labelledby="collage-title">
     <div class="collage-head reveal">
       <h2 id="collage-title">Us, lately</h2>
-      <p>proof of life,<br>taped in.</p>
+      <p>proof of life,<br>on rotation.</p>
     </div>
-    <div class="grid">
-      <figure class="shot s-ice reveal"><span class="tape blue"></span><img src="assets/family-ice.jpg" alt="Quiana, Alvin, and their three children bundled up at an ice exhibit"><figcaption>The whole crew</figcaption></figure>
-      <figure class="shot s-pink reveal"><img src="assets/couple-pink.jpg" alt="Quiana in a green dress beside Alvin in a pink suit"><figcaption>Dressed up</figcaption></figure>
-      <figure class="shot s-car reveal"><img src="assets/car.jpg" alt="A joyful family selfie in the car"><figcaption>Car chronicles</figcaption></figure>
-      <figure class="shot s-home reveal"><span class="tape"></span><img src="assets/family-home.jpg" alt="The family smiling together at home"><figcaption>Home base</figcaption></figure>
-      <figure class="shot s-street reveal"><img src="assets/couple-street.jpg" alt="Quiana and Alvin standing together on a city sidewalk"><figcaption>Still us</figcaption></figure>
-      <figure class="shot s-portrait reveal"><span class="tape blue"></span><img src="assets/portrait.jpg" alt="Quiana standing in front of botanical artwork and bookshelves"><figcaption>Creative + called</figcaption></figure>
+    <div class="stage reveal" id="slideshow" aria-roledescription="carousel" aria-label="Family photo slideshow">
+      <span class="tape blue" aria-hidden="true"></span>
+      <div class="slides" id="slides">
+        <figure class="slide active"><img src="assets/family-ice.jpg" alt="Quiana, Alvin, and their three children bundled up at an ice exhibit"><figcaption>The whole crew</figcaption></figure>
+        <figure class="slide"><img src="assets/couple-pink.jpg" alt="Quiana in a green dress beside Alvin in a pink suit"><figcaption>Dressed up</figcaption></figure>
+        <figure class="slide"><img src="assets/car.jpg" alt="A joyful family selfie in the car"><figcaption>Car chronicles</figcaption></figure>
+        <figure class="slide"><img src="assets/family-home.jpg" alt="The family smiling together at home"><figcaption>Home base</figcaption></figure>
+        <figure class="slide"><img src="assets/couple-street.jpg" alt="Quiana and Alvin standing together on a city sidewalk"><figcaption>Still us</figcaption></figure>
+        <figure class="slide"><img src="assets/portrait.jpg" alt="Quiana standing in front of botanical artwork and bookshelves"><figcaption>Creative + called</figcaption></figure>
+      </div>
+      <div class="stage-bar">
+        <span class="count" id="slide-count">01 / 06</span>
+        <span class="dots">
+          <button class="dot" type="button" data-slide="0" aria-label="Go to photo 1" aria-current="true"></button>
+          <button class="dot" type="button" data-slide="1" aria-label="Go to photo 2" aria-current="false"></button>
+          <button class="dot" type="button" data-slide="2" aria-label="Go to photo 3" aria-current="false"></button>
+          <button class="dot" type="button" data-slide="3" aria-label="Go to photo 4" aria-current="false"></button>
+          <button class="dot" type="button" data-slide="4" aria-label="Go to photo 5" aria-current="false"></button>
+          <button class="dot" type="button" data-slide="5" aria-label="Go to photo 6" aria-current="false"></button>
+        </span>
+        <span class="controls">
+          <button class="ctl" id="slide-prev" type="button" aria-label="Previous photo">←</button>
+          <button class="ctl" id="slide-toggle" type="button" aria-label="Pause slideshow">❚❚</button>
+          <button class="ctl" id="slide-next" type="button" aria-label="Next photo">→</button>
+        </span>
+      </div>
+    </div>
+    <div class="thumbs" aria-label="Photo thumbnails">
+      <button class="thumb-btn" type="button" data-slide="0" aria-label="Show photo 1: The whole crew" aria-current="true"><img src="assets/family-ice.jpg" alt=""></button>
+      <button class="thumb-btn" type="button" data-slide="1" aria-label="Show photo 2: Dressed up" aria-current="false"><img src="assets/couple-pink.jpg" alt=""></button>
+      <button class="thumb-btn" type="button" data-slide="2" aria-label="Show photo 3: Car chronicles" aria-current="false"><img src="assets/car.jpg" alt=""></button>
+      <button class="thumb-btn" type="button" data-slide="3" aria-label="Show photo 4: Home base" aria-current="false"><img src="assets/family-home.jpg" alt=""></button>
+      <button class="thumb-btn" type="button" data-slide="4" aria-label="Show photo 5: Still us" aria-current="false"><img src="assets/couple-street.jpg" alt=""></button>
+      <button class="thumb-btn" type="button" data-slide="5" aria-label="Show photo 6: Creative + called" aria-current="false"><img src="assets/portrait.jpg" alt=""></button>
     </div>
   </section>
 
-  <section class="quotes" aria-labelledby="quotes-title">
+  <section class="quotes" id="quotes" aria-labelledby="quotes-title">
     <span class="clip" aria-hidden="true"></span>
     <div class="quotes-head reveal">
       <p class="eyebrow">Quotes:</p>
       <h2 id="quotes-title">Things that stuck</h2>
       <p>living rent free in my head.</p>
     </div>
-    <div class="quote-grid">
-      <article class="quote reveal">
+    <div class="quote-viewport" id="quote-viewport">
+    <div class="quote-grid" id="quote-track">
+      <article class="quote">
         <span class="clip" aria-hidden="true"></span>
         <div class="person"><span class="avatar a1" aria-hidden="true">MS</span><h3>Michael Scott<span>Dunder Mifflin</span></h3></div>
         <blockquote>Would I rather be feared or loved? Easy. Both. I want people to be afraid of how much they love me.</blockquote>
         <footer><span>Quotes</span><span>Things that stuck</span></footer>
       </article>
-      <article class="quote reveal">
+      <article class="quote">
         <span class="tape blue" aria-hidden="true"></span>
         <div class="person"><span class="avatar a2" aria-hidden="true">BH</span><h3>Barbara Howard<span>Abbott Elementary</span></h3></div>
         <blockquote>People have thrown dirt on my name, and others have thrown flowers. It’s all a garden to me.</blockquote>
         <footer><span>Quotes</span><span>Things that stuck</span></footer>
       </article>
-      <article class="quote reveal">
+      <article class="quote">
         <div class="person"><span class="avatar a3" aria-hidden="true">J</span><h3>Jeremiah<span>The Prophet</span></h3></div>
         <blockquote>I remember my affliction and my wandering, the bitterness and the gall. I well remember them, and my soul is downcast within me. Yet this I call to mind and therefore I have hope: Because of the Lord’s great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness. Lam. 3: 19–23</blockquote>
         <footer><span>Quotes</span><span>Things that stuck</span></footer>
       </article>
+    </div>
+    </div>
+    <div class="quote-bar">
+      <span class="count" id="quote-count">01 / 03</span>
+      <span class="dots" id="quote-dots"></span>
+      <span class="controls">
+        <button class="ctl" id="quote-prev" type="button" aria-label="Previous quote">←</button>
+        <button class="ctl" id="quote-toggle" type="button" aria-label="Pause quote carousel">❚❚</button>
+        <button class="ctl" id="quote-next" type="button" aria-label="Next quote">→</button>
+      </span>
     </div>
   </section>
 
@@ -355,6 +423,9 @@ input:focus,textarea:focus{border-bottom:3px solid var(--green);background:rgba(
 </main>
 <p class="site-foot">Quiana · Creative + Called</p>
 <script>
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Scroll reveals, Framer style: rise, unblur, settle. */
 const io = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -364,10 +435,139 @@ const io = new IntersectionObserver(entries => {
     }
   });
 }, { threshold: .12 });
-document.querySelectorAll('.reveal').forEach(el => {
-  if (el.getBoundingClientRect().top > window.innerHeight * .92) el.classList.add('pre');
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  if (el.getBoundingClientRect().top > window.innerHeight * .92) {
+    el.classList.add('pre');
+    el.style.transitionDelay = ((i % 3) * 90) + 'ms';
+  }
   io.observe(el);
 });
+
+/* Link photos drift against the scroll, like the Framer preview. */
+if (!reduced) {
+  const thumbs = [...document.querySelectorAll('.link-row .thumb img')];
+  let ticking = false;
+  const parallax = () => {
+    thumbs.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
+      img.style.setProperty('--py', (-11 + progress * 10) + '%');
+    });
+    ticking = false;
+  };
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+  }, { passive: true });
+  parallax();
+}
+
+/* Shared carousel engine: autoplay, arrows, dots, swipe, pause on hover or focus. */
+function carousel({ root, count, go, delay }) {
+  let index = 0, timer = null, paused = reduced, hovering = false;
+  const render = () => go(index);
+  const restart = () => {
+    clearInterval(timer);
+    if (!paused && !hovering && !document.hidden) {
+      timer = setInterval(() => { index = (index + 1) % count(); render(); }, delay);
+    }
+  };
+  const move = next => { index = ((next % count()) + count()) % count(); render(); restart(); };
+  root.addEventListener('pointerenter', () => { hovering = true; restart(); });
+  root.addEventListener('pointerleave', () => { hovering = false; restart(); });
+  root.addEventListener('focusin', () => { hovering = true; restart(); });
+  root.addEventListener('focusout', () => { hovering = false; restart(); });
+  document.addEventListener('visibilitychange', restart);
+  let startX = null;
+  root.addEventListener('pointerdown', e => { startX = e.clientX; });
+  root.addEventListener('pointerup', e => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 42) move(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+  render(); restart();
+  return {
+    move,
+    get index() { return index; },
+    toggle(btn) {
+      paused = !paused;
+      btn.textContent = paused ? '▶' : '❚❚';
+      btn.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + btn.dataset.label);
+      restart();
+    },
+    refresh() { index = Math.min(index, count() - 1); render(); }
+  };
+}
+const pad = n => String(n + 1).padStart(2, '0');
+
+/* Family slideshow: crossfade with a slow push in, thumbnails below. */
+const slideEls = [...document.querySelectorAll('.slide')];
+const slideDots = [...document.querySelectorAll('#slideshow .dot')];
+const thumbBtns = [...document.querySelectorAll('.thumb-btn')];
+const slideCount = document.getElementById('slide-count');
+const slideshow = carousel({
+  root: document.getElementById('slideshow'),
+  count: () => slideEls.length,
+  delay: 4200,
+  go(i) {
+    slideEls.forEach((el, j) => el.classList.toggle('active', i === j));
+    slideDots.forEach((el, j) => el.setAttribute('aria-current', i === j));
+    thumbBtns.forEach((el, j) => el.setAttribute('aria-current', i === j));
+    slideCount.textContent = pad(i) + ' / ' + pad(slideEls.length - 1);
+  }
+});
+document.getElementById('slide-prev').onclick = () => slideshow.move(slideshow.index - 1);
+document.getElementById('slide-next').onclick = () => slideshow.move(slideshow.index + 1);
+slideDots.forEach((el, i) => el.onclick = () => slideshow.move(i));
+thumbBtns.forEach((el, i) => el.onclick = () => slideshow.move(i));
+const slideToggle = document.getElementById('slide-toggle');
+slideToggle.dataset.label = 'slideshow';
+if (reduced) { slideToggle.textContent = '▶'; slideToggle.setAttribute('aria-label', 'Play slideshow'); }
+slideToggle.onclick = () => slideshow.toggle(slideToggle);
+
+/* Quote carousel: cards slide sideways, one plus a peek on phones. */
+const track = document.getElementById('quote-track');
+const cards = [...track.children];
+const quoteCount = document.getElementById('quote-count');
+const quoteDotsWrap = document.getElementById('quote-dots');
+const maxQuote = () => {
+  const card = cards[0].getBoundingClientRect().width;
+  const view = document.getElementById('quote-viewport').clientWidth;
+  const visible = Math.max(1, Math.floor((view + 22) / (card + 22)));
+  return Math.max(1, cards.length - visible + 1);
+};
+let quoteDots = [];
+const quotes = carousel({
+  root: document.getElementById('quote-viewport'),
+  count: maxQuote,
+  delay: 5200,
+  go(i) {
+    const card = cards[0].getBoundingClientRect().width + 22;
+    track.style.transform = 'translateX(' + (-i * card) + 'px)';
+    quoteCount.textContent = pad(i) + ' / ' + pad(maxQuote() - 1);
+    quoteDots.forEach((el, j) => el.setAttribute('aria-current', i === j));
+  }
+});
+const buildQuoteDots = () => {
+  quoteDotsWrap.innerHTML = '';
+  quoteDots = Array.from({ length: maxQuote() }, (_, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot'; b.type = 'button';
+    b.setAttribute('aria-label', 'Go to quote ' + (i + 1));
+    b.onclick = () => quotes.move(i);
+    quoteDotsWrap.appendChild(b);
+    return b;
+  });
+  quotes.refresh();
+};
+buildQuoteDots();
+addEventListener('resize', buildQuoteDots);
+document.getElementById('quote-prev').onclick = () => quotes.move(quotes.index - 1);
+document.getElementById('quote-next').onclick = () => quotes.move(quotes.index + 1);
+const quoteToggle = document.getElementById('quote-toggle');
+quoteToggle.dataset.label = 'quote carousel';
+if (reduced) { quoteToggle.textContent = '▶'; quoteToggle.setAttribute('aria-label', 'Play quote carousel'); }
+quoteToggle.onclick = () => quotes.toggle(quoteToggle);
 
 document.getElementById('contact-form').addEventListener('submit', event => {
   event.preventDefault();

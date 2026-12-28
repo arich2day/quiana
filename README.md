@@ -15,4 +15,4 @@ Open `index.html`, or serve this folder with any static server.
 
 ## Design notes
 
-Deep green cutting mat grid, dotted paper, washi tape, paperclips, registration marks, mono type, and the original copy and section order from the Framer version. Responsive down to phones, keyboard focus states, reduced motion support, and scroll reveal motion that stays out of the way.
+Deep green cutting mat grid, dotted paper, washi tape, paperclips, registration marks, mono type, and the original copy and section order from the Framer version. Responsive down to phones, keyboard focus states, and reduced motion support. Motion matches the Framer recording: hero entrance with the photo card settling in, blur and rise scroll reveals, link photo parallax, an auto playing family slideshow with thumbnails, arrows, dots, swipe, and pause, and an auto sliding quote carousel with the same controls. Both carousels pause on hover, focus, and when the tab is hidden.
